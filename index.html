@@ -1,0 +1,4894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Folk Designer × The Dynamo Studio · Mayo 2026</title>
+  <meta name="description" content="Propuesta de growth marketing para Folk Designer. Sistema completo: auditoría, sitio web, tracking, campañas y datos.">
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — TOKENS FOLK DESIGNER
+    ============================================================ */
+    :root {
+      /* Colores */
+      --color-primary-dark:      #333333;
+      --color-primary-medium:    #4F4F4F;
+      --color-secondary-accent:  #8bacaf;
+      --color-background-light:  #edecea;
+      --color-background-medium: #F4F4F4;
+      --color-text-dark:         #262626;
+      --color-text-medium:       #6d6c6c;
+      --color-text-light:        #FFFFFF;
+      --color-green-teal:        #007565;
+      --color-gray-200:          #e8e8e8;
+
+      /* Radios */
+      --radius-none: 0;
+      --radius-md:   16px;
+
+      /* Sombras */
+      --shadow-none: none;
+
+      /* Espaciado */
+      --section-pad-v:  120px;
+      --max-width:      1245px;
+      --col-gap:        40px;
+
+      /* Nav */
+      --nav-height: 56px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      color: var(--color-text-dark);
+      background: #FFFFFF;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Previene overflow de texto en cualquier elemento */
+    p, li, span, h1, h2, h3, h4, h5, td, th {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    /* Todos los grid/flex children respetan su contenedor */
+    * {
+      min-width: 0;
+    }
+
+    /* ============================================================
+       TIPOGRAFÍA — JERARQUÍA
+    ============================================================ */
+    .eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 3.5vw, 48px);
+      line-height: 1.1;
+    }
+
+    h3 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.2;
+    }
+
+    h4 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.3;
+    }
+
+    h5 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .body-text {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: clamp(15px, 1.1vw, 17px);
+      line-height: 1.75;
+      color: var(--color-text-dark);
+    }
+
+    .small-text {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      line-height: 1.6;
+    }
+
+    .number-display {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 4vw, 64px);
+      line-height: 1;
+      color: var(--color-green-teal);
+    }
+
+    /* ============================================================
+       UTILIDADES
+    ============================================================ */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    .section-pad {
+      padding-top: var(--section-pad-v);
+      padding-bottom: var(--section-pad-v);
+    }
+
+    .text-center { text-align: center; }
+    .text-white  { color: var(--color-text-light); }
+
+    /* Chip / Badge */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--color-background-light);
+      color: var(--color-text-medium);
+      border: 1px solid var(--color-gray-200);
+    }
+
+    /* Botón primario */
+    .btn-primary {
+      display: inline-block;
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-none);
+      padding: 14px 32px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-medium);
+    }
+
+    /* Divisor */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--color-gray-200);
+      border: none;
+      margin: 24px 0;
+    }
+
+    .divider-accent {
+      width: 80px;
+      height: 1px;
+      background: var(--color-secondary-accent);
+      border: none;
+      margin: 32px auto;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .reveal-delay-1 { transition-delay: 80ms; }
+    .reveal-delay-2 { transition-delay: 160ms; }
+    .reveal-delay-3 { transition-delay: 240ms; }
+    .reveal-delay-4 { transition-delay: 320ms; }
+    .reveal-delay-5 { transition-delay: 400ms; }
+
+    /* ============================================================
+       NAVEGACIÓN FIJA
+    ============================================================ */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: var(--color-primary-dark);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-inner {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      max-width: 100%;
+    }
+
+    .nav-logo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--color-secondary-accent);
+      letter-spacing: 0.04em;
+      text-align: center;
+      flex: 1;
+      padding: 0 16px;
+    }
+
+    .nav-cta {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      color: var(--color-secondary-accent);
+    }
+
+    /* Barra de progreso */
+    .nav-progress-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .nav-progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--color-secondary-accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Mobile nav */
+    @media (max-width: 900px) {
+      .nav-label {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       00 · COVER
+    ============================================================ */
+    .cover {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: var(--nav-height);
+      background: var(--color-primary-dark);
+    }
+
+    /* Hero background */
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero/hero1.webp');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+    }
+
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.30) 0%,
+        rgba(0, 0, 0, 0.50) 50%,
+        rgba(0, 0, 0, 0.95) 100%
+      );
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 860px;
+      padding: 80px 24px 80px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .cover h1 {
+      color: #FFFFFF;
+      font-size: clamp(40px, 5.5vw, 64px);
+      margin-bottom: 0;
+    }
+
+    .cover-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0;
+    }
+
+    .cover-logo-img {
+      width: auto;
+      height: clamp(60px, 8vw, 110px);
+      /* Logo es oscuro → lo invertimos a blanco */
+      filter: brightness(0) invert(1);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cover-subtitle {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+      font-size: clamp(17px, 1.8vw, 22px);
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* 3 números del cover */
+    .cover-numbers {
+      display: flex;
+      justify-content: center;
+      gap: clamp(32px, 5vw, 80px);
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .cover-number-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cover-number-value {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(36px, 4vw, 52px);
+      color: var(--color-secondary-accent);
+      line-height: 1;
+    }
+
+    .cover-number-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      max-width: 140px;
+      line-height: 1.5;
+    }
+
+    /* Scroll CTA */
+    .cover-scroll {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cover-scroll-text {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+    }
+
+    .cover-scroll-icon {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 16px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(6px); }
+    }
+
+    /* Mobile cover */
+    @media (max-width: 767px) {
+      .cover-numbers {
+        gap: 28px;
+        margin-top: 48px;
+      }
+
+      .cover-scroll {
+        margin-top: 48px;
+      }
+    }
+
+    /* ============================================================
+       00B · ÍNDICE
+    ============================================================ */
+    .indice {
+      background: #FFFFFF;
+    }
+
+    .indice-header {
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .indice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .indice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--color-gray-200);
+      cursor: pointer;
+      transition: padding-left 0.2s ease, border-left 0.2s ease;
+      position: relative;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Ítems columna izquierda (1, 3, 5... → posiciones 1,3,5,7,9,11,13 en CSS nth) */
+    .indice-item:nth-child(odd) {
+      padding-right: 48px;
+      border-right: 1px solid var(--color-gray-200);
+    }
+
+    /* Ítems columna derecha */
+    .indice-item:nth-child(even) {
+      padding-left: 48px;
+    }
+
+    .indice-item:hover {
+      border-left-color: var(--color-green-teal);
+      padding-left: 14px;
+    }
+
+    .indice-item:nth-child(odd):hover {
+      padding-left: 14px;
+      padding-right: 48px;
+    }
+
+    .indice-num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--color-secondary-accent);
+      min-width: 28px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .indice-text strong {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--color-primary-dark);
+      display: block;
+      margin-bottom: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .indice-item:hover .indice-text strong {
+      color: var(--color-green-teal);
+    }
+
+    .indice-text span {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .indice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .indice-item:nth-child(odd) {
+        padding-right: 0;
+        border-right: none;
+      }
+
+      .indice-item:nth-child(even) {
+        padding-left: 0;
+      }
+
+      .indice-item:hover {
+        padding-left: 14px;
+      }
+    }
+
+    /* ============================================================
+       01 · QUIÉNES SOMOS
+    ============================================================ */
+    .quienes {
+      background: var(--color-background-light);
+    }
+
+    .quienes-header {
+      max-width: 700px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .quienes-header p {
+      margin-top: 20px;
+      color: var(--color-text-medium);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* Grid de 3 cards */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* Card — estructura B+C */
+    .case-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--color-gray-200);
+      overflow: hidden;
+    }
+
+    /* Header oscuro — opción B */
+    .case-card-header {
+      background: var(--color-primary-dark);
+      padding: 24px 28px;
+    }
+
+    .case-card-header .eyebrow {
+      color: var(--color-secondary-accent);
+      margin-bottom: 10px;
+    }
+
+    .case-card-header h4 {
+      color: #FFFFFF;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .case-card-header .case-rubro {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* Cuerpo blanco */
+    .case-card-body {
+      background: #FFFFFF;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 24px;
+    }
+
+    /* Stat principal — opción C */
+    .case-stat-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .case-stat-hero-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(52px, 5vw, 68px);
+      color: var(--color-green-teal);
+      line-height: 1;
+    }
+
+    .case-stat-hero-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      line-height: 1.4;
+    }
+
+    /* 3 stats secundarias en fila */
+    .case-stats-secondary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--color-gray-200);
+      padding-top: 20px;
+      gap: 0;
+    }
+
+    .case-stat-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 16px;
+      border-right: 1px solid var(--color-gray-200);
+    }
+
+    .case-stat-sec:last-child {
+      border-right: none;
+      padding-right: 0;
+      padding-left: 16px;
+    }
+
+    .case-stat-sec:nth-child(2) {
+      padding-left: 16px;
+    }
+
+    .case-stat-sec-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--color-primary-dark);
+      line-height: 1;
+    }
+
+    .case-stat-sec-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+      line-height: 1.4;
+    }
+
+    /* Tag al pie */
+    .case-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-background-light);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-text-medium);
+      letter-spacing: 0.04em;
+      margin-top: auto;
+    }
+
+    .case-tag i {
+      color: var(--color-green-teal);
+      font-size: 10px;
+    }
+
+    /* Línea de cierre */
+    .quienes-footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 14px;
+      color: var(--color-text-medium);
+      font-style: italic;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .cases-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ============================================================
+       02 · LO QUE FOLK TIENE
+    ============================================================ */
+    .folk-tiene {
+      background: #FFFFFF;
+    }
+
+    .folk-tiene-header {
+      max-width: 680px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .folk-tiene-header p {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--color-text-medium);
+      line-height: 1.75;
+    }
+
+    /* Componente A — chips de diferenciales */
+    .diferenciales {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 64px;
+    }
+
+    .diferencial-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--color-background-light);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--color-primary-dark);
+    }
+
+    .diferencial-chip i {
+      color: var(--color-green-teal);
+      font-size: 14px;
+    }
+
+    /* Componente B — testimoniales */
+    .testimoniales-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--color-background-light);
+      border-left: 3px solid var(--color-secondary-accent);
+      padding: 24px 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .testimonial-tipo {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--color-background-medium);
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+    }
+
+    .testimonial-cita {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--color-text-dark);
+      line-height: 1.75;
+      padding-right: 80px; /* espacio para el chip tipo */
+    }
+
+    .testimonial-autor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--color-primary-dark);
+    }
+
+    @media (max-width: 900px) {
+      .testimoniales-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-cita {
+        padding-right: 0;
+        padding-top: 32px;
+      }
+    }
+
+    /* ============================================================
+       03 · EL DIAGNÓSTICO
+    ============================================================ */
+    .diagnostico {
+      background: var(--color-background-light);
+    }
+
+    .diagnostico-header {
+      max-width: 660px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .diagnostico-header p {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--color-text-medium);
+      line-height: 1.75;
+    }
+
+    /* Grid 2×2 de bloques */
+    .diagnostico-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .diagnostico-bloque {
+      background: #FFFFFF;
+      padding: 32px;
+      border-top: 3px solid var(--color-primary-dark);
+    }
+
+    .diagnostico-bloque-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .diagnostico-bloque-titulo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .diagnostico-bloque-titulo i {
+      font-size: 18px;
+      color: var(--color-primary-dark);
+      flex-shrink: 0;
+    }
+
+    .diagnostico-bloque-titulo h4 {
+      font-size: 17px;
+      color: var(--color-primary-dark);
+    }
+
+    /* Badges de severidad */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 0;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .badge-critico {
+      background: #AB2E31;
+      color: #FFFFFF;
+    }
+
+    .badge-urgente {
+      background: #FBB102;
+      color: var(--color-primary-dark);
+    }
+
+    .badge-oportunidad {
+      background: var(--color-green-teal);
+      color: #FFFFFF;
+    }
+
+    /* Lista de hallazgos */
+    .hallazgos {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hallazgo {
+      display: block;
+      position: relative;
+      padding-left: 18px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      color: var(--color-text-dark);
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .hallazgo::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #AB2E31;
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+
+    .hallazgo strong {
+      font-weight: 700;
+      color: var(--color-primary-dark);
+    }
+
+    /* Tabla comparativa */
+    .competencia-titulo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--color-primary-dark);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .competencia-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .competencia-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--color-background-medium);
+      min-width: 640px;
+    }
+
+    .competencia-tabla thead tr {
+      background: var(--color-primary-dark);
+    }
+
+    .competencia-tabla thead th {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .competencia-tabla thead th:first-child {
+      min-width: 200px;
+    }
+
+    .competencia-tabla tbody tr:nth-child(odd) {
+      background: #FFFFFF;
+    }
+
+    .competencia-tabla tbody tr:nth-child(even) {
+      background: var(--color-background-medium);
+    }
+
+    .competencia-tabla tbody td {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      color: var(--color-text-dark);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .competencia-tabla tbody td:first-child {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .td-folk {
+      font-weight: 700 !important;
+    }
+
+    @media (max-width: 900px) {
+      .diagnostico-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       04 · LA OPORTUNIDAD
+    ============================================================ */
+    .oportunidad {
+      background: #FFFFFF;
+    }
+
+    .oportunidad-header {
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .oportunidad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .oportunidad-card {
+      background: var(--color-background-light);
+      padding: 40px;
+      border-top: 4px solid var(--color-green-teal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .oportunidad-num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(48px, 5vw, 64px);
+      color: var(--color-green-teal);
+      line-height: 1;
+    }
+
+    .oportunidad-card h4 {
+      font-size: 18px;
+      color: var(--color-primary-dark);
+      margin-top: 16px;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .oportunidad-card p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      color: var(--color-text-medium);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 900px) {
+      .oportunidad-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    /* ============================================================
+       05 · LOS DOS CLIENTES
+    ============================================================ */
+    .clientes {
+      background: var(--color-background-light);
+    }
+
+    .clientes-header {
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .personas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--color-gray-200);
+      background: var(--color-gray-200); /* actúa como gap visual */
+      gap: 1px;
+    }
+
+    /* Columna de persona */
+    .persona-col {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    .persona-header {
+      background: var(--color-primary-dark);
+      padding: 24px 32px;
+    }
+
+    .persona-header .eyebrow {
+      color: var(--color-secondary-accent);
+      margin-bottom: 8px;
+    }
+
+    .persona-header h3 {
+      color: #FFFFFF;
+      font-size: clamp(20px, 2vw, 28px);
+    }
+
+    .persona-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* Cita */
+    .persona-cita {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--color-text-dark);
+      line-height: 1.75;
+      border-left: 3px solid var(--color-secondary-accent);
+      padding-left: 16px;
+    }
+
+    /* Grid 2×2 de datos */
+    .persona-datos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .persona-dato {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .persona-dato-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+    }
+
+    .persona-dato-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--color-primary-dark);
+      line-height: 1.4;
+    }
+
+    /* Mensaje clave */
+    .persona-mensaje {
+      background: var(--color-background-light);
+      padding: 16px;
+      margin-top: auto;
+    }
+
+    .persona-mensaje .eyebrow {
+      margin-bottom: 8px;
+      font-size: 10px;
+    }
+
+    .persona-mensaje p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--color-text-dark);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .personas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       06 · LOS CANALES
+    ============================================================ */
+    .canales {
+      background: #FFFFFF;
+    }
+
+    .canales-header {
+      max-width: 640px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    /* Grid 3×2 con efecto de líneas de 1px */
+    .canales-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--color-gray-200);
+      border: 1px solid var(--color-gray-200);
+    }
+
+    .canal-card {
+      background: #FFFFFF;
+      padding: 32px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canal-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-right: 72px; /* espacio para el chip */
+    }
+
+    .canal-card-header i {
+      font-size: 20px;
+      color: var(--color-green-teal);
+      flex-shrink: 0;
+    }
+
+    .canal-card-header h4 {
+      font-size: 16px;
+      color: var(--color-primary-dark);
+    }
+
+    .canal-timing {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: var(--color-background-light);
+      border: 1px solid var(--color-gray-200);
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+      white-space: nowrap;
+    }
+
+    .canal-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--color-gray-200);
+      border: none;
+      margin-bottom: 20px;
+    }
+
+    /* Filas de dato */
+    .canal-datos {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .canal-dato {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .canal-dato-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+    }
+
+    .canal-dato-texto {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-dark);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1023px) {
+      .canales-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .canales-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       07 · EL SISTEMA
+    ============================================================ */
+    .sistema {
+      background: var(--color-background-light);
+    }
+
+    .sistema-header {
+      max-width: 560px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+
+    /* Stepper horizontal */
+    .stepper {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+    }
+
+    /* Fase */
+    .fase {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 0 12px;
+    }
+
+    /* Conector entre fases */
+    .fase:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 14px; /* alineado al centro del círculo (48px / 2 - font) */
+      right: -16px;
+      font-size: 18px;
+      color: var(--color-secondary-accent);
+      font-weight: 300;
+      z-index: 2;
+    }
+
+    /* Círculo numerado */
+    .fase-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .fase h4 {
+      font-size: 15px;
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .fase .chip {
+      margin-bottom: 20px;
+      font-size: 10px;
+    }
+
+    /* Lista de bullets de fase */
+    .fase-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .fase-bullet {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .fase-bullet::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--color-secondary-accent);
+      font-weight: 700;
+    }
+
+    /* Tagline de cierre */
+    .sistema-tagline {
+      text-align: center;
+      margin-top: 64px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: var(--color-text-medium);
+      font-style: italic;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.75;
+    }
+
+    /* Mobile: stepper vertical */
+    @media (max-width: 900px) {
+      .stepper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-left: 28px;
+        border-left: 2px solid var(--color-gray-200);
+      }
+
+      .fase {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        padding: 0 0 40px 0;
+        gap: 20px;
+      }
+
+      .fase:not(:last-child)::after {
+        content: '';
+      }
+
+      .fase-num {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        margin-left: -40px;
+      }
+
+      .fase-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .fase-bullets {
+        max-width: 100%;
+      }
+
+      .fase h4 {
+        text-align: left;
+      }
+    }
+
+    /* ============================================================
+       08 · ARQUITECTURA DE CONVERSIÓN
+    ============================================================ */
+    .arquitectura {
+      background: var(--color-primary-dark);
+      color: var(--color-text-light);
+    }
+
+    .arquitectura-header {
+      max-width: 680px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .arquitectura-header h2 {
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .arquitectura-header p {
+      color: rgba(255,255,255,0.65);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* Diagrama */
+    .diagrama {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Bloque genérico */
+    .d-bloque {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(139,172,175,0.25);
+      padding: 14px 24px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Bloque positivo (acción clave en el funnel) */
+    .d-bloque-pos {
+      border-color: var(--color-secondary-accent);
+    }
+
+    .d-label {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      margin-bottom: 4px;
+    }
+
+    .d-texto {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+    }
+
+    /* Flecha vertical */
+    .d-arrow {
+      width: 2px;
+      height: 24px;
+      background: rgba(139,172,175,0.4);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .d-arrow::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid rgba(139,172,175,0.6);
+    }
+
+    /* Fila de dos bloques (bifurcación) */
+    .d-row {
+      display: flex;
+      width: 100%;
+      gap: 2px;
+      align-items: stretch;
+    }
+
+    .d-row .d-bloque {
+      flex: 1;
+    }
+
+    /* Conectores de split y merge */
+    .d-split {
+      width: 100%;
+      height: 24px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .d-split::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 12px;
+      background: rgba(139,172,175,0.4);
+    }
+
+    .d-split::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: calc(25% + 1px);
+      right: calc(25% + 1px);
+      height: 2px;
+      background: rgba(139,172,175,0.4);
+    }
+
+    .d-split-dot {
+      width: 2px;
+      height: 12px;
+      background: rgba(139,172,175,0.4);
+      position: relative;
+    }
+
+    .d-split-dot::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 6px solid rgba(139,172,175,0.6);
+    }
+
+    .d-merge {
+      width: 100%;
+      height: 24px;
+      position: relative;
+    }
+
+    .d-merge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: calc(25% + 1px);
+      right: calc(25% + 1px);
+      height: 2px;
+      background: rgba(139,172,175,0.4);
+    }
+
+    .d-merge::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: rgba(139,172,175,0.4);
+    }
+
+    /* Sección derecha del split (sólo rama de califica continúa) */
+    .d-right-branch {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-left: auto;
+      padding-left: 1px;
+    }
+
+    .d-right-branch .d-bloque {
+      width: 100%;
+    }
+
+    /* Bloque final — LOOKALIKE */
+    .d-lookalike {
+      background: rgba(0, 117, 101, 0.15);
+      border: 1px solid var(--color-green-teal);
+      width: 100%;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .d-lookalike .d-label {
+      color: var(--color-green-teal);
+    }
+
+    .d-lookalike .d-texto {
+      color: rgba(255,255,255,0.9);
+      font-size: 14px;
+    }
+
+    /* Tagline final */
+    .arquitectura-tagline {
+      text-align: center;
+      margin-top: 64px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .arquitectura-tagline h4 {
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .arquitectura-tagline p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* Mobile: scroll horizontal si el diagrama se comprime */
+    @media (max-width: 599px) {
+      .diagrama {
+        font-size: 12px;
+      }
+
+      .d-bloque,
+      .d-lookalike {
+        padding: 10px 14px;
+      }
+
+      .d-texto {
+        font-size: 12px;
+      }
+    }
+
+    /* ============================================================
+       09 · EL ALCANCE COMPLETO
+    ============================================================ */
+    .alcance {
+      background: var(--color-background-light);
+      padding-top: 140px;
+      padding-bottom: 140px;
+    }
+
+    .alcance-header {
+      max-width: 600px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+
+    /* Timeline: flex row con zigzag */
+    .alcance-timeline {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 10px;
+      position: relative;
+    }
+
+    /* Línea diagonal de fondo (SVG inline en el HTML) */
+    .alcance-diag-line {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Card */
+    .alcance-card {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Cards pares bajan */
+    .alcance-card:nth-child(even) {
+      margin-top: 80px;
+    }
+
+    /* Número */
+    .alcance-num {
+      width: 32px;
+      height: 32px;
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: -1px; /* toca el card-body */
+      z-index: 1;
+    }
+
+    /* Cuerpo de la card */
+    .alcance-card-body {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-200);
+      padding: 18px 16px;
+      flex: 1;
+    }
+
+    .alcance-chip {
+      display: inline-block;
+      background: var(--color-background-light);
+      border: 1px solid var(--color-gray-200);
+      padding: 3px 10px;
+      border-radius: var(--radius-md);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .alcance-card-body i {
+      font-size: 16px;
+      color: var(--color-green-teal);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .alcance-card-body h5 {
+      font-size: 13px;
+      color: var(--color-primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .alcance-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alcance-bullet {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--color-text-medium);
+      line-height: 1.5;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .alcance-bullet::before {
+      content: '·';
+      position: absolute;
+      left: 3px;
+      color: var(--color-secondary-accent);
+      font-weight: 700;
+    }
+
+    /* Mobile: stack vertical con línea izquierda */
+    @media (max-width: 1100px) {
+      .alcance-timeline {
+        flex-direction: column;
+        flex-wrap: wrap;
+        padding-left: 52px;
+        border-left: 3px solid var(--color-gray-200);
+        gap: 28px;
+      }
+
+      .alcance-diag-line {
+        display: none;
+      }
+
+      .alcance-card {
+        flex-direction: row;
+        gap: 0;
+        align-items: flex-start;
+        margin-top: 0 !important;
+        width: 100%;
+      }
+
+      .alcance-num {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        margin-left: -68px;
+        margin-right: 20px;
+        margin-top: 0;
+      }
+
+      .alcance-card-body {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+
+    /* ============================================================
+       10 · EL STACK TECNOLÓGICO
+    ============================================================ */
+    .stack {
+      background: #FFFFFF;
+    }
+
+    .stack-header {
+      max-width: 560px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .stack-grupos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px 64px;
+    }
+
+    .stack-grupo-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .stack-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-chip {
+      background: var(--color-background-light);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-none);
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stack-chip-nombre {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--color-primary-dark);
+      line-height: 1.2;
+    }
+
+    .stack-chip-rol {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--color-text-medium);
+      line-height: 1.3;
+    }
+
+    @media (max-width: 900px) {
+      .stack-grupos {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    /* ============================================================
+       11 · LA PROPUESTA COMERCIAL
+    ============================================================ */
+    .propuesta {
+      background: var(--color-background-light);
+    }
+
+    .propuesta-header {
+      max-width: 600px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    /* Grid de 3 cards */
+    .propuesta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      margin-bottom: 48px;
+    }
+
+    /* Card base */
+    .precio-card {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card Setup — oscura, central */
+    .precio-card-setup {
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+      order: 2;
+    }
+
+    .precio-card-setup .eyebrow {
+      color: var(--color-secondary-accent);
+    }
+
+    .precio-setup-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(40px, 4vw, 56px);
+      color: #FFFFFF;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .precio-card-setup .precio-subtitulo {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 0;
+    }
+
+    .precio-card-setup hr {
+      border-color: rgba(255,255,255,0.15);
+      margin: 24px 0;
+    }
+
+    /* Card Retainer */
+    .precio-card-retainer {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-200);
+      order: 1;
+    }
+
+    .precio-retainer-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 3.5vw, 48px);
+      color: var(--color-primary-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    /* Card Pauta */
+    .precio-card-pauta {
+      background: var(--color-background-medium);
+      border: 1px solid var(--color-gray-200);
+      order: 3;
+    }
+
+    .precio-pauta-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 3vw, 44px);
+      color: var(--color-text-medium);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .precio-per {
+      font-size: 13px;
+      color: var(--color-text-medium);
+      margin-bottom: 0;
+    }
+
+    /* Lista de ítems de precio */
+    .precio-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .precio-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 10px;
+    }
+
+    .precio-card-retainer .precio-item,
+    .precio-card-pauta .precio-item {
+      border-bottom-color: var(--color-gray-200);
+      color: var(--color-text-dark);
+    }
+
+    .precio-card-setup .precio-item {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .precio-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .precio-item-nombre {
+      flex: 1;
+    }
+
+    .precio-item-monto {
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .precio-card-setup .precio-item-monto {
+      color: var(--color-secondary-accent);
+    }
+
+    .precio-card-retainer .precio-item-monto,
+    .precio-card-pauta .precio-item-monto {
+      color: var(--color-primary-dark);
+    }
+
+    /* Nota de pauta */
+    .precio-nota {
+      font-size: 13px;
+      color: var(--color-text-medium);
+      font-style: italic;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* Tabla resumen año 1 */
+    .resumen-anio {
+      background: #FFFFFF;
+      border-top: 3px solid var(--color-primary-dark);
+      padding: 40px;
+    }
+
+    .resumen-titulo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--color-primary-dark);
+      margin-bottom: 24px;
+    }
+
+    .resumen-tabla {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .resumen-tabla tr td {
+      font-family: 'Manrope', sans-serif;
+      font-size: 14px;
+      color: var(--color-text-dark);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .resumen-tabla tr td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .resumen-tabla .resumen-total td {
+      border-bottom: none;
+      border-top: 2px solid var(--color-primary-dark);
+      padding-top: 16px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--color-primary-dark);
+    }
+
+    .resumen-tabla .resumen-gran-total td {
+      border-bottom: none;
+      border-top: 2px solid var(--color-primary-dark);
+      padding-top: 16px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--color-green-teal);
+    }
+
+    .resumen-nota {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .propuesta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .precio-card-setup { order: 1; }
+      .precio-card-retainer { order: 2; }
+      .precio-card-pauta { order: 3; }
+    }
+
+    /* ============================================================
+       12 · EL PLAN
+    ============================================================ */
+    .plan {
+      background: #FFFFFF;
+    }
+
+    .plan-header {
+      max-width: 600px;
+      margin: 0 auto 72px;
+      text-align: center;
+    }
+
+    /* Contenedor con scroll horizontal en mobile */
+    .plan-scroll-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 8px;
+    }
+
+    /* Timeline horizontal — zigzag */
+    .plan-timeline {
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      min-width: 900px;
+      min-height: 340px;
+    }
+
+    /* Línea horizontal en el centro exacto */
+    .plan-timeline::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-gray-200);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    /* Cada hito ocupa la altura completa */
+    .plan-hito {
+      flex: 1;
+      position: relative;
+      padding: 0 6px;
+      display: flex;
+      align-items: center; /* dot queda centrado en la línea */
+    }
+
+    /* Dot siempre en el centro vertical */
+    .plan-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      z-index: 2;
+      border: 2px solid #FFFFFF;
+    }
+
+    .dot-fase1 { background: var(--color-secondary-accent); }
+    .dot-fase2 { background: var(--color-green-teal); }
+    .dot-fase3 { background: var(--color-primary-dark); }
+    .dot-fase4 { background: var(--color-text-medium); }
+
+    /* Conector vertical del dot al contenido */
+    .plan-hito::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      background: var(--color-gray-200);
+      z-index: 1;
+    }
+
+    /* Impares: contenido ARRIBA de la línea */
+    .plan-hito:nth-child(odd)::before {
+      bottom: 50%;
+      height: 20px;
+    }
+
+    /* Pares: contenido ABAJO de la línea */
+    .plan-hito:nth-child(even)::before {
+      top: 50%;
+      height: 20px;
+    }
+
+    /* Contenido del hito — posición absoluta */
+    .plan-hito-content {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    /* Impares: contenido en mitad superior, anclado al fondo */
+    .plan-hito:nth-child(odd) .plan-hito-content {
+      bottom: calc(50% + 24px);
+      top: 12px;
+      justify-content: flex-end;
+    }
+
+    /* Pares: contenido en mitad inferior, anclado al tope */
+    .plan-hito:nth-child(even) .plan-hito-content {
+      top: calc(50% + 24px);
+      bottom: 12px;
+      justify-content: flex-start;
+    }
+
+    .plan-timing {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-medium);
+      flex-shrink: 0;
+    }
+
+    .plan-hito.hito-key .plan-timing {
+      color: var(--color-green-teal);
+    }
+
+    .plan-hito h5 {
+      font-size: 12px;
+      color: var(--color-primary-dark);
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .plan-hito.hito-key h5 {
+      color: var(--color-green-teal);
+    }
+
+    .plan-hito-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .plan-hito-bullet {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--color-text-medium);
+      line-height: 1.4;
+    }
+
+    /* Separador de fase */
+    .plan-fase-sep {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
+      position: relative;
+    }
+
+    .plan-fase-sep::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 16px;
+      background: var(--color-gray-200);
+      z-index: 1;
+    }
+
+    /* Leyenda de fases */
+    .plan-leyenda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .plan-leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      color: var(--color-text-medium);
+    }
+
+    .plan-leyenda-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Mobile: timeline vertical */
+    @media (max-width: 900px) {
+      .plan-scroll-wrap {
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+
+      /* Resetear el zigzag y volver a flujo normal */
+      .plan-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: unset;
+        min-height: unset;
+        padding-bottom: 0;
+        padding-left: 40px;
+        border-left: 2px solid var(--color-gray-200);
+        gap: 28px;
+      }
+
+      .plan-timeline::after {
+        display: none;
+      }
+
+      .plan-hito {
+        position: relative;
+        flex: none;
+        width: 100%;
+        padding: 0;
+        min-height: unset;
+        display: block; /* cancelar flex */
+      }
+
+      /* Cancelar connectors verticales */
+      .plan-hito::before {
+        display: none;
+      }
+
+      /* Dot: pegado a la línea izquierda */
+      .plan-dot {
+        position: absolute;
+        left: -47px;
+        top: 3px;
+        transform: none;
+      }
+
+      /* Contenido: volver a flujo normal, cancelar absolute */
+      .plan-hito-content,
+      .plan-hito:nth-child(odd) .plan-hito-content,
+      .plan-hito:nth-child(even) .plan-hito-content {
+        position: static;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        align-items: flex-start;
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .plan-timing {
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .plan-hito-bullets {
+        text-align: left;
+      }
+
+      .plan-hito-bullet {
+        padding-left: 10px;
+        position: relative;
+      }
+
+      .plan-hito-bullet::before {
+        content: '·';
+        position: absolute;
+        left: 2px;
+        color: var(--color-secondary-accent);
+      }
+    }
+
+    /* ============================================================
+       13 · MÉTRICAS DEL FUNNEL
+    ============================================================ */
+    .metricas {
+      background: var(--color-background-light);
+    }
+
+    .metricas-header {
+      max-width: 600px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    /* Funnel */
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .funnel-capa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 20px 32px;
+      width: 100%;
+      transition: transform 0.2s ease;
+    }
+
+    .funnel-capa:hover {
+      transform: scaleX(1.01);
+    }
+
+    /* Border-left en todas las capas */
+    .funnel-capa { border-left: 3px solid var(--color-secondary-accent); }
+    /* Última capa (Venta) en teal — el objetivo final */
+    .funnel-capa:last-child { border-left-color: var(--color-green-teal); }
+
+    /* Fondos alternados */
+    .funnel-capa:nth-child(odd)  { background: var(--color-background-medium); }
+    .funnel-capa:nth-child(even) { background: #FFFFFF; }
+
+    .funnel-izq {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .funnel-capa h5 {
+      font-size: 15px;
+      color: var(--color-primary-dark);
+    }
+
+    .funnel-metricas {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--color-text-medium);
+      line-height: 1.5;
+    }
+
+    .funnel-kpi {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--color-green-teal);
+      text-align: right;
+      white-space: nowrap;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* Flecha entre capas */
+    .funnel-arrow {
+      display: flex;
+      justify-content: center;
+      color: rgba(0, 117, 101, 0.4);
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Intro explicativa */
+    .metricas-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .metricas-intro-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-gray-200);
+      border-top: 3px solid var(--color-secondary-accent);
+      padding: 28px;
+    }
+
+    .metricas-intro-card i {
+      font-size: 20px;
+      color: var(--color-secondary-accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .metricas-intro-card h5 {
+      font-size: 15px;
+      color: var(--color-primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .metricas-intro-card p {
+      font-size: 14px;
+      color: var(--color-text-medium);
+      line-height: 1.65;
+    }
+
+    /* Número real + KPI objetivo en cada capa */
+    .funnel-numeros {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .funnel-numero-real {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--color-green-teal);
+      line-height: 1;
+    }
+
+    .funnel-numero-kpi {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--color-text-medium);
+      text-align: right;
+    }
+
+    /* Bloque de resultado final */
+    .metricas-resultado {
+      background: var(--color-primary-dark);
+      padding: 40px;
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    .resultado-wrap {
+      background: var(--color-primary-dark);
+      margin-top: 48px;
+    }
+
+    .resultado-header {
+      background: var(--color-primary-dark);
+      padding: 20px 40px 0;
+    }
+
+    .resultado-header span {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+    }
+
+    .resultado-grid {
+      background: var(--color-primary-dark);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background-color: rgba(255,255,255,0.08);
+      padding: 1px;
+      margin: 0;
+    }
+
+    .resultado-item {
+      background: var(--color-primary-dark);
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .resultado-item-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .resultado-item-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(24px, 2.5vw, 36px);
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .resultado-item-valor.highlight {
+      color: var(--color-green-teal);
+    }
+
+    .resultado-item-nota {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.4;
+    }
+
+    .resultado-cierre {
+      background: var(--color-primary-dark);
+      padding: 20px 40px 32px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .metricas-intro {
+        grid-template-columns: 1fr;
+      }
+
+      .resultado-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .resultado-header,
+      .resultado-cierre {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .resultado-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+
+      .funnel-kpi {
+        font-size: 13px;
+      }
+
+      .funnel-capa {
+        padding: 16px 20px;
+      }
+    }
+
+    /* ============================================================
+       14 · EL PRÓXIMO PASO
+    ============================================================ */
+    .proximo {
+      background: var(--color-primary-dark);
+      color: #FFFFFF;
+    }
+
+    .proximo-header {
+      max-width: 600px;
+      margin: 0 auto 64px;
+      text-align: center;
+    }
+
+    .proximo-header h2 {
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .proximo-header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* 4 pasos */
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 64px;
+    }
+
+    .paso {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .paso-num {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(36px, 4vw, 48px);
+      color: var(--color-secondary-accent);
+      line-height: 1;
+    }
+
+    .paso h5 {
+      font-size: 14px;
+      color: #FFFFFF;
+      line-height: 1.4;
+    }
+
+    .paso p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* Tabla de plazos */
+    .plazos-tabla {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 32px 40px;
+      max-width: 680px;
+      margin: 0 auto 64px;
+    }
+
+    .plazos-titulo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .plazo-fila {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .plazo-fila:last-child {
+      border-bottom: none;
+    }
+
+    .plazo-label {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .plazo-valor {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--color-secondary-accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Datos de contacto */
+    .contacto {
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 48px;
+    }
+
+    .contacto h4 {
+      color: #FFFFFF;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .contacto-links {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .contacto-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contacto-link:hover {
+      color: var(--color-secondary-accent);
+    }
+
+    .contacto-link i {
+      color: var(--color-secondary-accent);
+      font-size: 16px;
+    }
+
+    .contacto-legal {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .pasos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .pasos-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .plazos-tabla {
+        padding: 24px 20px;
+      }
+
+      .plazo-fila {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    /* ============================================================
+       FOOTER FINAL
+    ============================================================ */
+    .footer-final {
+      background: #1a1a1a;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .footer-final p {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.06em;
+    }
+    .footer-placeholder {
+      background: var(--color-primary-dark);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .footer-placeholder p {
+      font-family: 'Manrope', sans-serif;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.06em;
+    }
+
+    /* ============================================================
+       MOBILE BREAKPOINTS GLOBALES
+    ============================================================ */
+    @media (max-width: 900px) {
+      :root {
+        --section-pad-v: 72px;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --section-pad-v: 56px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAV FIJO
+  ============================================================ -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <span class="nav-logo">The Dynamo Studio</span>
+      <span class="nav-label">Folk Designer · Propuesta · Mayo 2026</span>
+      <a href="#propuesta" class="nav-cta">↓ Ir al presupuesto</a>
+    </div>
+    <div class="nav-progress-bar">
+      <div class="nav-progress-fill" id="navProgress"></div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       00 · COVER
+  ============================================================ -->
+  <section class="cover" id="cover" data-screen-label="00 Cover">
+    <div class="cover-bg" aria-hidden="true"></div>
+    <div class="cover-overlay" aria-hidden="true"></div>
+
+    <div class="cover-content">
+
+      <span class="cover-eyebrow reveal">The Dynamo Studio para</span>
+
+      <div class="cover-logo reveal reveal-delay-1">
+        <img src="assets/logos/logo-folk.svg" alt="Folk Designer" class="cover-logo-img">
+      </div>
+
+      <hr class="divider-accent reveal reveal-delay-2">
+
+      <p class="cover-subtitle reveal reveal-delay-3">
+        Growth marketing basado en datos para convertir
+        35 años de liderazgo en el baño premium
+        en crecimiento digital medible y predecible.
+      </p>
+
+      <!-- 3 números — problemas actuales -->
+      <div class="cover-numbers">
+        <div class="cover-number-item reveal reveal-delay-1">
+          <span class="cover-number-value">61</span>
+          <span class="cover-number-label">anuncios activos sin diferencial</span>
+        </div>
+        <div class="cover-number-item reveal reveal-delay-2">
+          <span class="cover-number-value">USD&nbsp;0</span>
+          <span class="cover-number-label">en conversiones medidas hoy</span>
+        </div>
+        <div class="cover-number-item reveal reveal-delay-3">
+          <span class="cover-number-value">4.3&nbsp;★</span>
+          <span class="cover-number-label">promedio Google sin social proof</span>
+        </div>
+      </div>
+
+      <!-- Scroll CTA -->
+      <div class="cover-scroll reveal reveal-delay-4">
+        <span class="cover-scroll-text">Scroll para ver la propuesta</span>
+        <i class="fa-solid fa-chevron-down cover-scroll-icon"></i>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       00B · ÍNDICE
+  ============================================================ -->
+  <section class="indice section-pad" id="indice" data-screen-label="Índice">
+    <div class="container">
+
+      <div class="indice-header reveal">
+        <span class="eyebrow">Contenido</span>
+        <h2>Lo que encontrarás<br>en esta propuesta.</h2>
+      </div>
+
+      <div class="indice-grid">
+
+        <a href="#quienes-somos" class="indice-item reveal">
+          <span class="indice-num">01</span>
+          <div class="indice-text">
+            <strong>Quiénes somos</strong>
+            <span>The Dynamo Studio — casos validados con métricas reales</span>
+          </div>
+        </a>
+
+        <a href="#folk-tiene" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">02</span>
+          <div class="indice-text">
+            <strong>Lo que Folk tiene</strong>
+            <span>Los activos que existen y no se están comunicando</span>
+          </div>
+        </a>
+
+        <a href="#diagnostico" class="indice-item reveal">
+          <span class="indice-num">03</span>
+          <div class="indice-text">
+            <strong>El diagnóstico</strong>
+            <span>Hallazgos concretos en sitio, ads, GBP y competencia</span>
+          </div>
+        </a>
+
+        <a href="#oportunidad" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">04</span>
+          <div class="indice-text">
+            <strong>La oportunidad</strong>
+            <span>El territorio premium libre que nadie está ocupando</span>
+          </div>
+        </a>
+
+        <a href="#clientes" class="indice-item reveal">
+          <span class="indice-num">05</span>
+          <div class="indice-text">
+            <strong>Los dos clientes</strong>
+            <span>Reformador Premium vs. Arquitecto Especificador</span>
+          </div>
+        </a>
+
+        <a href="#canales" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">06</span>
+          <div class="indice-text">
+            <strong>Los canales</strong>
+            <span>Seis frentes de crecimiento con roles y métricas específicas</span>
+          </div>
+        </a>
+
+        <a href="#sistema" class="indice-item reveal">
+          <span class="indice-num">07</span>
+          <div class="indice-text">
+            <strong>El sistema</strong>
+            <span>Las cuatro fases — en orden, cada una base de la siguiente</span>
+          </div>
+        </a>
+
+        <a href="#arquitectura" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">08</span>
+          <div class="indice-text">
+            <strong>Arquitectura de conversión</strong>
+            <span>El loop ProLogic → CAPI que enseña al algoritmo con ventas reales</span>
+          </div>
+        </a>
+
+        <a href="#alcance" class="indice-item reveal">
+          <span class="indice-num">09</span>
+          <div class="indice-text">
+            <strong>El alcance completo</strong>
+            <span>Los ocho bloques de entrega del ecosistema</span>
+          </div>
+        </a>
+
+        <a href="#stack" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">10</span>
+          <div class="indice-text">
+            <strong>El stack tecnológico</strong>
+            <span>Las herramientas que lo hacen posible</span>
+          </div>
+        </a>
+
+        <a href="#propuesta" class="indice-item reveal">
+          <span class="indice-num">11</span>
+          <div class="indice-text">
+            <strong>La propuesta comercial</strong>
+            <span>Setup + retainer + pauta · Resumen año 1</span>
+          </div>
+        </a>
+
+        <a href="#plan" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">12</span>
+          <div class="indice-text">
+            <strong>El plan</strong>
+            <span>Semana a semana — cuándo arranca qué</span>
+          </div>
+        </a>
+
+        <a href="#metricas" class="indice-item reveal">
+          <span class="indice-num">13</span>
+          <div class="indice-text">
+            <strong>Métricas del funnel</strong>
+            <span>Los cinco números que revisamos cada mes</span>
+          </div>
+        </a>
+
+        <a href="#proximo-paso" class="indice-item reveal reveal-delay-1">
+          <span class="indice-num">14</span>
+          <div class="indice-text">
+            <strong>El próximo paso</strong>
+            <span>Cuatro accesos y una reunión de 60 minutos</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 · QUIÉNES SOMOS
+  ============================================================ -->
+  <section class="quienes section-pad" id="quienes-somos" data-screen-label="01 Quiénes somos">
+    <div class="container">
+
+      <div class="quienes-header reveal">
+        <span class="eyebrow">The Dynamo Studio</span>
+        <h2>Dos especialistas. Tres casos probados.<br>El mismo modelo de negocio que Folk.</h2>
+        <p>No somos una agencia que ejecuta anuncios y manda reportes.<br>
+        Somos el equipo que primero entiende el negocio — y conecta<br>
+        los datos reales con las plataformas publicitarias.</p>
+      </div>
+
+      <div class="cases-grid">
+
+        <!-- Card 1 — Avo Miami -->
+        <div class="case-card reveal">
+          <div class="case-card-header">
+            <span class="eyebrow">Caso validado</span>
+            <h4>Avo Miami</h4>
+            <p class="case-rubro">Restaurante · Miami, FL</p>
+          </div>
+          <div class="case-card-body">
+            <div class="case-stat-hero">
+              <span class="case-stat-hero-valor">5×</span>
+              <span class="case-stat-hero-label">crecimiento en facturación en 18 meses</span>
+            </div>
+            <div class="case-stats-secondary">
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">3</span>
+                <span class="case-stat-sec-label">sucursales abiertas</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">6×</span>
+                <span class="case-stat-sec-label">inversión en ads</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">18</span>
+                <span class="case-stat-sec-label">meses activo</span>
+              </div>
+            </div>
+            <span class="case-tag"><i class="fa-solid fa-circle-check"></i> Modelo híbrido local — igual que Folk</span>
+          </div>
+        </div>
+
+        <!-- Card 2 — Clínica El Redentor -->
+        <div class="case-card reveal reveal-delay-1">
+          <div class="case-card-header">
+            <span class="eyebrow">Caso validado</span>
+            <h4>Clínica El Redentor</h4>
+            <p class="case-rubro">Clínica privada · San Antonio, TX</p>
+          </div>
+          <div class="case-card-body">
+            <div class="case-stat-hero">
+              <span class="case-stat-hero-valor">2×</span>
+              <span class="case-stat-hero-label">consultas mensuales en 6 meses</span>
+            </div>
+            <div class="case-stats-secondary">
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">#1</span>
+                <span class="case-stat-sec-label">Google local</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">0</span>
+                <span class="case-stat-sec-label">leads basura</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">6</span>
+                <span class="case-stat-sec-label">meses para lograrlo</span>
+              </div>
+            </div>
+            <span class="case-tag"><i class="fa-solid fa-circle-check"></i> Modelo híbrido local — igual que Folk</span>
+          </div>
+        </div>
+
+        <!-- Card 3 — Teatrix -->
+        <div class="case-card reveal reveal-delay-2">
+          <div class="case-card-header">
+            <span class="eyebrow">Caso validado</span>
+            <h4>Teatrix</h4>
+            <p class="case-rubro">Plataforma VOD · Argentina</p>
+          </div>
+          <div class="case-card-body">
+            <div class="case-stat-hero">
+              <span class="case-stat-hero-valor">10×</span>
+              <span class="case-stat-hero-label">usuarios activos en 5 años</span>
+            </div>
+            <div class="case-stats-secondary">
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">1.2K</span>
+                <span class="case-stat-sec-label">usuarios iniciales</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">12K</span>
+                <span class="case-stat-sec-label">usuarios finales</span>
+              </div>
+              <div class="case-stat-sec">
+                <span class="case-stat-sec-valor">D1</span>
+                <span class="case-stat-sec-label">data-driven</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="quienes-footer reveal">
+        Avo Miami y Clínica El Redentor operan en el mismo modelo que Folk:<br>
+        el cliente nace en digital y convierte offline.<br>
+        Ese es el sistema que mejor sabemos resolver.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 · LO QUE FOLK TIENE
+  ============================================================ -->
+  <section class="folk-tiene section-pad" id="folk-tiene" data-screen-label="02 Lo que Folk tiene">
+    <div class="container">
+
+      <div class="folk-tiene-header reveal">
+        <span class="eyebrow">Folk Designer · 35 años</span>
+        <h2>El problema no es el producto.<br>No es el equipo. No es la reputación.</h2>
+        <p>Folk tiene todo para crecer. Lo que no tiene todavía<br>
+        es un sistema digital que convierta ese activo en clientes predecibles.</p>
+      </div>
+
+      <!-- Componente A: 5 diferenciales -->
+      <div class="diferenciales reveal">
+        <span class="diferencial-chip">
+          <i class="fa-solid fa-star"></i> 35 años desde 1991
+        </span>
+        <span class="diferencial-chip">
+          <i class="fa-solid fa-gem"></i> Dornbracht · Bette · Fantini — exclusivo en Argentina
+        </span>
+        <span class="diferencial-chip">
+          <i class="fa-solid fa-user-tie"></i> Arquitectos en sala
+        </span>
+        <span class="diferencial-chip">
+          <i class="fa-solid fa-wrench"></i> Custom a fábrica
+        </span>
+        <span class="diferencial-chip">
+          <i class="fa-solid fa-shield-halved"></i> Post-venta a 10–20 años
+        </span>
+      </div>
+
+      <!-- Componente B: 4 testimoniales -->
+      <div class="testimoniales-grid">
+
+        <div class="testimonial-card reveal">
+          <span class="testimonial-tipo">Arquitecta 20 años</span>
+          <p class="testimonial-cita">"Soy arquitecta y hace más de 20 años que soy clienta. La calidad del producto y la atención son siempre excelentes."</p>
+          <span class="testimonial-autor">— Paula Mariñansky, Arq.</span>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <span class="testimonial-tipo">Durabilidad</span>
+          <p class="testimonial-cita">"Hice una remodelación con griferías de Folk y más de 7 años después el resultado sigue siendo excelente."</p>
+          <span class="testimonial-autor">— Maria Laura Grosso</span>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <span class="testimonial-tipo">Custom a fábrica</span>
+          <p class="testimonial-cita">"Le solicitaron a la fábrica que le haga 3 agujeros en lugar de uno. Solo Folk Designer resolvió mi problema."</p>
+          <span class="testimonial-autor">— Victoria Antonijević</span>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <span class="testimonial-tipo">Atención</span>
+          <p class="testimonial-cita">"Fui atendido como si la compra ya fuera un hecho. Sin presión, con criterio. Eso no lo encontré en ningún otro lado."</p>
+          <span class="testimonial-autor">— Carlos Sandoval</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 · EL DIAGNÓSTICO
+  ============================================================ -->
+  <section class="diagnostico section-pad" id="diagnostico" data-screen-label="03 El diagnóstico">
+    <div class="container">
+
+      <div class="diagnostico-header reveal">
+        <span class="eyebrow">Lo que encontramos</span>
+        <h2>Folk tiene los mejores productos<br>y el peor ecosistema digital del segmento.</h2>
+        <p>Analizamos el sitio web, las campañas activas, el perfil de Google<br>
+        y la competencia. El diagnóstico es consistente en los cuatro frentes.</p>
+      </div>
+
+      <!-- Grid 2×2 de bloques -->
+      <div class="diagnostico-grid">
+
+        <!-- Bloque 1 — El sitio web -->
+        <div class="diagnostico-bloque reveal">
+          <div class="diagnostico-bloque-header">
+            <div class="diagnostico-bloque-titulo">
+              <i class="fa-solid fa-globe"></i>
+              <h4>El sitio web</h4>
+            </div>
+            <span class="badge badge-critico">Crítico</span>
+          </div>
+          <ul class="hallazgos">
+            <li class="hallazgo">Hero sin propuesta de valor — primer scroll dice "Nueva sucursal en Acassuso"</li>
+            <li class="hallazgo">Páginas de producto sin precio, sin WhatsApp, sin CTA</li>
+            <li class="hallazgo">Cero social proof en todo el sitio (69 reviews Google que nadie ve)</li>
+            <li class="hallazgo">Sin WhatsApp flotante — aparece solo en Sucursales, 4 scrolls abajo</li>
+            <li class="hallazgo">Sin GTM · Sin Meta Pixel · Sin GA4 configurado</li>
+            <li class="hallazgo">Typos: <strong>"surcursales"</strong>, <strong>"personalizdo"</strong>, <strong>"más de 30 años"</strong> (son 35)</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 2 — Google Ads -->
+        <div class="diagnostico-bloque reveal reveal-delay-1">
+          <div class="diagnostico-bloque-header">
+            <div class="diagnostico-bloque-titulo">
+              <i class="fa-solid fa-magnifying-glass-dollar"></i>
+              <h4>Google Ads</h4>
+            </div>
+            <span class="badge badge-critico">Crítico</span>
+          </div>
+          <ul class="hallazgos">
+            <li class="hallazgo">61 anuncios activos. Copy idéntico en todos: <strong>"X años de experiencia comercializando…"</strong></li>
+            <li class="hallazgo">Trayectoria inconsistente: <strong>"25 años"</strong> y <strong>"más de 30 años"</strong> en el mismo lote de anuncios</li>
+            <li class="hallazgo">El asesoramiento por arquitectos (motivo #1 de elección) no aparece en ningún anuncio</li>
+            <li class="hallazgo">Dornbracht, Bette y Fantini ausentes en descriptions</li>
+            <li class="hallazgo">Sin testimoniales, sin rating, sin social proof en ningún formato</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 3 — Google Business Profile -->
+        <div class="diagnostico-bloque reveal">
+          <div class="diagnostico-bloque-header">
+            <div class="diagnostico-bloque-titulo">
+              <i class="fa-solid fa-location-dot"></i>
+              <h4>Google Business Profile</h4>
+            </div>
+            <span class="badge badge-urgente">Urgente</span>
+          </div>
+          <ul class="hallazgos">
+            <li class="hallazgo"><strong>Acassuso: 3.0★</strong> con reviews negativas sin respuesta ← problema activo</li>
+            <li class="hallazgo">Horario <strong>"Abierto 24 horas"</strong> en perfil — error que destruye credibilidad</li>
+            <li class="hallazgo">Pocas fotos del showroom en las 3 sucursales</li>
+            <li class="hallazgo">Sin Q&amp;A proactivo, sin posts regulares</li>
+          </ul>
+        </div>
+
+        <!-- Bloque 4 — Competencia -->
+        <div class="diagnostico-bloque reveal reveal-delay-1">
+          <div class="diagnostico-bloque-header">
+            <div class="diagnostico-bloque-titulo">
+              <i class="fa-solid fa-chess"></i>
+              <h4>Competencia</h4>
+            </div>
+            <span class="badge badge-oportunidad">Oportunidad</span>
+          </div>
+          <ul class="hallazgos">
+            <li class="hallazgo">Banchero: compite en precio y e-commerce, no en premium</li>
+            <li class="hallazgo">Arredobagno: ataca Hansgrohe con "Mejoramos cualquier precio" — Folk no responde</li>
+            <li class="hallazgo">Barugel: lifestyle/tendencia, pero no puede ir profundo en baño</li>
+            <li class="hallazgo">De Stefano: agencia, volumen, video ads, policy violations (copy deshonesto)</li>
+            <li class="hallazgo"><strong>Territorio libre:</strong> nadie comunica asesoramiento + custom + Dornbracht/Bette/Fantini</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Tabla comparativa de competencia -->
+      <div class="reveal">
+        <p class="competencia-titulo">Comparativa frente a competidores</p>
+        <div class="competencia-wrap">
+          <table class="competencia-tabla">
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th>Folk</th>
+                <th>Banchero</th>
+                <th>Arredobagno</th>
+                <th>Barugel</th>
+                <th>De Stefano</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Asesoramiento por arquitectos en ads</td>
+                <td class="td-folk">❌ No</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+              </tr>
+              <tr>
+                <td>Dornbracht / Bette / Fantini</td>
+                <td class="td-folk">✅ Sí</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+                <td>❌ No</td>
+              </tr>
+              <tr>
+                <td>GTM + tracking activo</td>
+                <td class="td-folk">❌ No</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+              </tr>
+              <tr>
+                <td>WhatsApp en sitio</td>
+                <td class="td-folk">⚠️ Parcial</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+                <td>✅ Sí</td>
+              </tr>
+              <tr>
+                <td>Copy con diferencial real</td>
+                <td class="td-folk">❌ No</td>
+                <td>⚠️ Parcial</td>
+                <td>⚠️ Parcial</td>
+                <td>⚠️ Parcial</td>
+                <td>❌ No</td>
+              </tr>
+              <tr>
+                <td>Social proof en anuncios</td>
+                <td class="td-folk">❌ No</td>
+                <td>⚠️ Parcial</td>
+                <td>❌ No</td>
+                <td>⚠️ Parcial</td>
+                <td>❌ No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 · LA OPORTUNIDAD
+  ============================================================ -->
+  <section class="oportunidad section-pad" id="oportunidad" data-screen-label="04 La oportunidad">
+    <div class="container">
+
+      <div class="oportunidad-header reveal">
+        <span class="eyebrow">Lo que está disponible</span>
+        <h2>El territorio premium está libre.<br>Nadie lo está ocupando todavía.</h2>
+      </div>
+
+      <div class="oportunidad-grid">
+
+        <div class="oportunidad-card reveal">
+          <span class="oportunidad-num">01</span>
+          <h4>El territorio premium está libre en paid media</h4>
+          <p>Ningún competidor dice "te atiende un arquitecto con Dornbracht, Bette y Fantini". Con el copy correcto, ese mensaje no tiene competidor directo en ninguna plataforma.</p>
+        </div>
+
+        <div class="oportunidad-card reveal reveal-delay-1">
+          <span class="oportunidad-num">02</span>
+          <h4>Años de clientes reales dormidos en ProLogic</h4>
+          <p>Nombre, email, teléfono, historial y montos de cada cliente. Esos datos permiten reactivar clientes, crear Custom Audiences y enseñarle al algoritmo quiénes son los mejores compradores de Folk.</p>
+        </div>
+
+        <div class="oportunidad-card reveal reveal-delay-2">
+          <span class="oportunidad-num">03</span>
+          <h4>69 reviews y testimoniales que nadie está viendo</h4>
+          <p>Paula Mariñansky lleva 20 años siendo clienta. Victoria tiene un caso único en Argentina sobre custom a fábrica. Ese contenido convertido en copy de anuncios tiene credibilidad que ninguna agencia puede fabricar.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       05 · LOS DOS CLIENTES
+  ============================================================ -->
+  <section class="clientes section-pad" id="clientes" data-screen-label="05 Los dos clientes">
+    <div class="container">
+
+      <div class="clientes-header reveal">
+        <span class="eyebrow">Los dos clientes de Folk</span>
+        <h2>La estrategia necesita hablarle<br>a dos personas muy distintas.</h2>
+      </div>
+
+      <div class="personas-grid">
+
+        <!-- Persona 1 — El Reformador Premium -->
+        <div class="persona-col reveal">
+          <div class="persona-header">
+            <span class="eyebrow">Consumidor final</span>
+            <h3>El Reformador Premium</h3>
+          </div>
+          <div class="persona-body">
+            <p class="persona-cita">"Quiero un baño que dure 20 años y que se vea de revista. No sé en quién confiar."</p>
+            <div class="persona-datos">
+              <div class="persona-dato">
+                <span class="persona-dato-label">Motivación</span>
+                <span class="persona-dato-valor">Certeza emocional</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">LTV</span>
+                <span class="persona-dato-valor">USD 3.000–8.000</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">Ciclo de compra</span>
+                <span class="persona-dato-valor">2–6 semanas</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">Canal de entrada</span>
+                <span class="persona-dato-valor">Google, Instagram, recomendación</span>
+              </div>
+            </div>
+            <div class="persona-mensaje">
+              <span class="eyebrow">Mensaje clave</span>
+              <p>"Acá te atiende un arquitecto que entiende tu obra"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Persona 2 — El Arquitecto Especificador -->
+        <div class="persona-col reveal reveal-delay-1">
+          <div class="persona-header">
+            <span class="eyebrow">Profesional B2B</span>
+            <h3>El Arquitecto Especificador</h3>
+          </div>
+          <div class="persona-body">
+            <p class="persona-cita">"Necesito un proveedor que no me haga quedar mal con mi cliente."</p>
+            <div class="persona-datos">
+              <div class="persona-dato">
+                <span class="persona-dato-label">Motivación</span>
+                <span class="persona-dato-valor">Confiabilidad operativa</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">LTV</span>
+                <span class="persona-dato-valor">USD 15.000–50.000 acumulado</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">Ciclo de compra</span>
+                <span class="persona-dato-valor">Recurrente por obra</span>
+              </div>
+              <div class="persona-dato">
+                <span class="persona-dato-label">Canal de entrada</span>
+                <span class="persona-dato-valor">Recomendación entre pares</span>
+              </div>
+            </div>
+            <div class="persona-mensaje">
+              <span class="eyebrow">Mensaje clave</span>
+              <p>"Tenemos lo que otros no tienen, y lo coordinamos con tus tiempos"</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       06 · LOS CANALES
+  ============================================================ -->
+  <section class="canales section-pad" id="canales" data-screen-label="06 Los canales">
+    <div class="container">
+
+      <div class="canales-header reveal">
+        <span class="eyebrow">Dónde y cómo vamos a crecer</span>
+        <h2>Seis canales. Cada uno con un rol específico.<br>Todos conectados al mismo sistema de datos.</h2>
+      </div>
+
+      <div class="canales-grid">
+
+        <!-- Canal 1 — Google Ads -->
+        <div class="canal-card reveal">
+          <span class="canal-timing">Desde S5</span>
+          <div class="canal-card-header">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h4>Google Ads</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">Captura intención activa — el cliente ya decidió comprar, solo elige dónde</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">Keywords de reforma + marcas + competencia + arquitectos</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">Canal de menor CAC · CTR objetivo &gt;6% · CPA &lt;USD 30</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canal 2 — Meta Ads -->
+        <div class="canal-card reveal reveal-delay-1">
+          <span class="canal-timing">Desde S6</span>
+          <div class="canal-card-header">
+            <i class="fa-solid fa-bullseye"></i>
+            <h4>Meta Ads</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">Crea demanda antes de que el cliente busque. Visual, ideal para producto premium</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">4 ángulos validados · Lookalike desde ProLogic · Retargeting visitantes</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">Volumen nuevo Persona 1 · CPL &lt;USD 35 desde mes 3</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canal 3 — Email Marketing -->
+        <div class="canal-card reveal reveal-delay-2">
+          <span class="canal-timing">Desde S8</span>
+          <div class="canal-card-header">
+            <i class="fa-solid fa-envelope"></i>
+            <h4>Email Marketing</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">Base ProLogic dormida con años de clientes reales de alto ticket</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">Reactivación 3+ años · Nurturing leads no convertidos · Newsletter arquitectos</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">Alta conversión a costo casi cero sobre audiencia que ya confía</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canal 4 — LinkedIn -->
+        <div class="canal-card reveal">
+          <span class="canal-timing">Mes 4–5</span>
+          <div class="canal-card-header">
+            <i class="fa-brands fa-linkedin"></i>
+            <h4>LinkedIn</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">Los arquitectos no buscan griferías en Instagram — están en LinkedIn</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">Contenido orgánico técnico → paid B2B si resultados lo justifican</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">Posicionamiento de autoridad Persona 2 · Decisión de escala en mes 6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canal 5 — Referidos -->
+        <div class="canal-card reveal reveal-delay-1">
+          <span class="canal-timing">Mes 3</span>
+          <div class="canal-card-header">
+            <i class="fa-solid fa-handshake"></i>
+            <h4>Programa de referidos</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">Folk ya funciona por recomendación. Formalizar lo que pasa da costo ~0</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">Incentivo para clientes que refieren arquitectos o contactos con obra</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">20–30% de clientes satisfechos en red activa de referidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canal 6 — Retención y post-venta -->
+        <div class="canal-card reveal reveal-delay-2">
+          <span class="canal-timing">Desde S8</span>
+          <div class="canal-card-header">
+            <i class="fa-solid fa-rotate"></i>
+            <h4>Retención y post-venta</h4>
+          </div>
+          <hr class="canal-divider">
+          <div class="canal-datos">
+            <div class="canal-dato">
+              <span class="canal-dato-label">Por qué</span>
+              <span class="canal-dato-texto">El cliente que ya compró USD 5.000 tiene probabilidad de recompra altísima</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Para qué</span>
+              <span class="canal-dato-texto">Flow WhatsApp post-venta · Review request · Seguimiento 6 meses</span>
+            </div>
+            <div class="canal-dato">
+              <span class="canal-dato-label">Esperamos</span>
+              <span class="canal-dato-texto">69→150 reviews año 1 · Recompra arquitectos · Multiplicador de referidos</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       07 · EL SISTEMA
+  ============================================================ -->
+  <section class="sistema section-pad" id="sistema" data-screen-label="07 El sistema">
+    <div class="container">
+
+      <div class="sistema-header reveal">
+        <span class="eyebrow">Cómo funciona</span>
+        <h2>El orden importa.<br>Cada fase es la base de la siguiente.</h2>
+      </div>
+
+      <div class="stepper reveal">
+
+        <!-- Fase 01 -->
+        <div class="fase">
+          <div class="fase-num">01</div>
+          <div class="fase-content">
+            <h4>Auditoría y diagnóstico</h4>
+            <span class="chip">Semanas 1–2</span>
+            <ul class="fase-bullets">
+              <li class="fase-bullet">Análisis de 61 anuncios activos</li>
+              <li class="fase-bullet">GTM, GA4, Pixel, Search Console</li>
+              <li class="fase-bullet">Relevamiento ProLogic + equipo ventas</li>
+              <li class="fase-bullet">GBP corregido desde día 1</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fase 02 -->
+        <div class="fase">
+          <div class="fase-num">02</div>
+          <div class="fase-content">
+            <h4>El ecosistema</h4>
+            <span class="chip">Meses 1–3</span>
+            <ul class="fase-bullets">
+              <li class="fase-bullet">Nuevo sitio web mobile-first</li>
+              <li class="fase-bullet">Tracking server-side completo</li>
+              <li class="fase-bullet">CRM + WhatsApp automatizado</li>
+              <li class="fase-bullet">ProLogic → CAPI integrado</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fase 03 -->
+        <div class="fase">
+          <div class="fase-num">03</div>
+          <div class="fase-content">
+            <h4>Campañas</h4>
+            <span class="chip">Desde mes 3</span>
+            <ul class="fase-bullets">
+              <li class="fase-bullet">Google Ads reestructurado</li>
+              <li class="fase-bullet">Meta Ads 4 ángulos</li>
+              <li class="fase-bullet">Email base histórica</li>
+              <li class="fase-bullet">LinkedIn B2B en test</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fase 04 -->
+        <div class="fase">
+          <div class="fase-num">04</div>
+          <div class="fase-content">
+            <h4>Autoridad y escala</h4>
+            <span class="chip">Desde mes 6</span>
+            <ul class="fase-bullets">
+              <li class="fase-bullet">SEO técnico + blog</li>
+              <li class="fase-bullet">Programa de arquitectos</li>
+              <li class="fase-bullet">Serie de video con el equipo</li>
+              <li class="fase-bullet">Performance Max con datos maduros</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="sistema-tagline reveal">
+        No lanzamos campañas sobre un ecosistema roto.<br>
+        Construimos la base primero — y recién entonces ponemos presupuesto.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       08 · ARQUITECTURA DE CONVERSIÓN
+  ============================================================ -->
+  <section class="arquitectura section-pad" id="arquitectura" data-screen-label="08 Arquitectura">
+    <div class="container">
+
+      <div class="arquitectura-header reveal">
+        <span class="eyebrow">El diferencial técnico</span>
+        <h2>El algoritmo aprende de las ventas reales de Folk.<br>No de los clics.</h2>
+        <p>La mayoría de las campañas para este tipo de negocio optimizan para contactos — no para clientes. Esta arquitectura lo resuelve.</p>
+      </div>
+
+      <div class="diagrama reveal">
+
+        <!-- ANUNCIO -->
+        <div class="d-bloque">
+          <span class="d-label">Anuncio</span>
+          <span class="d-texto">Google Ads · Meta Ads</span>
+        </div>
+
+        <div class="d-arrow"></div>
+
+        <!-- SITIO WEB -->
+        <div class="d-bloque d-bloque-pos">
+          <span class="d-label">Sitio web / Landing</span>
+          <span class="d-texto">WhatsApp visible · Form corto · CTA clara</span>
+        </div>
+
+        <!-- Split → FORM / WHATSAPP -->
+        <div class="d-split">
+          <div class="d-split-dot"></div>
+          <div class="d-split-dot"></div>
+        </div>
+
+        <div class="d-row">
+          <div class="d-bloque">
+            <span class="d-label">Form</span>
+            <span class="d-texto">Contacto directo</span>
+          </div>
+          <div class="d-bloque">
+            <span class="d-label">WhatsApp</span>
+            <span class="d-texto">Pre-cargado · Un clic</span>
+          </div>
+        </div>
+
+        <!-- Merge → CRM -->
+        <div class="d-merge"></div>
+
+        <div class="d-bloque d-bloque-pos">
+          <span class="d-label">CRM</span>
+          <span class="d-texto">Registro automático del lead</span>
+        </div>
+
+        <div class="d-arrow"></div>
+
+        <!-- FILTRO -->
+        <div class="d-bloque">
+          <span class="d-label">Filtro de calificación</span>
+          <span class="d-texto">¿Reforma propia o proyecto de obra? · ¿Presupuesto estimado?</span>
+        </div>
+
+        <!-- Split → NO CALIFICA / CALIFICA -->
+        <div class="d-split">
+          <div class="d-split-dot"></div>
+          <div class="d-split-dot"></div>
+        </div>
+
+        <div class="d-row">
+          <div class="d-bloque" style="opacity: 0.55;">
+            <span class="d-label">No califica</span>
+            <span class="d-texto">Nurturing + retarget</span>
+          </div>
+          <div class="d-bloque d-bloque-pos">
+            <span class="d-label">Califica</span>
+            <span class="d-texto">Equipo de ventas notificado</span>
+          </div>
+        </div>
+
+        <!-- Solo rama derecha continúa -->
+        <div class="d-right-branch">
+          <div class="d-arrow"></div>
+          <div class="d-bloque d-bloque-pos">
+            <span class="d-label">Visita al showroom</span>
+            <span class="d-texto">El equipo cierra en persona</span>
+          </div>
+          <div class="d-arrow"></div>
+          <div class="d-bloque d-bloque-pos">
+            <span class="d-label">Venta en ProLogic</span>
+            <span class="d-texto">Se registra el cliente + monto real</span>
+          </div>
+        </div>
+
+        <!-- Split → Google Offline / Meta CAPI -->
+        <div class="d-split">
+          <div class="d-split-dot"></div>
+          <div class="d-split-dot"></div>
+        </div>
+
+        <div class="d-row">
+          <div class="d-bloque d-bloque-pos">
+            <span class="d-label">Google Offline Conversions</span>
+            <span class="d-texto">Venta real → campaña</span>
+          </div>
+          <div class="d-bloque d-bloque-pos">
+            <span class="d-label">Meta CAPI</span>
+            <span class="d-texto">Evento "Purchase" real</span>
+          </div>
+        </div>
+
+        <!-- Merge → LOOKALIKE -->
+        <div class="d-merge"></div>
+
+        <div class="d-lookalike">
+          <span class="d-label">Lookalike Audiences de compradores reales</span>
+          <span class="d-texto">↓ CAC · ↑ ROAS · Mejor targeting con cada ciclo</span>
+        </div>
+
+      </div>
+
+      <div class="arquitectura-tagline reveal">
+        <h4>El diferencial no es cuántos leads generamos.<br>Es qué le enseñamos al algoritmo.</h4>
+        <p>A los 90 días el sistema sabe exactamente quién es el cliente de Folk — y dónde encontrarlo.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       09 · EL ALCANCE COMPLETO
+  ============================================================ -->
+  <section class="alcance" id="alcance" data-screen-label="09 El alcance">
+    <div class="container">
+
+      <div class="alcance-header reveal">
+        <span class="eyebrow">Qué construimos juntos</span>
+        <h2>El ecosistema completo.<br>Cada bloque depende del anterior.</h2>
+      </div>
+
+      <div class="alcance-timeline reveal">
+
+        <!-- Línea diagonal de fondo -->
+        <svg class="alcance-diag-line" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="40" x2="100%" y2="calc(100% - 40px)"
+                stroke="#e8e8e8" stroke-width="2" stroke-dasharray="6 4"/>
+        </svg>
+
+        <!-- Card 01 -->
+        <div class="alcance-card">
+          <div class="alcance-num">01</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">S1–2</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h5>Auditoría completa</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Google Ads</li>
+              <li class="alcance-bullet">GTM / GA4 / Pixel</li>
+              <li class="alcance-bullet">Sitio web</li>
+              <li class="alcance-bullet">ProLogic + funnel</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="alcance-card">
+          <div class="alcance-num">02</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">S1 · Urgente</span>
+            <i class="fa-solid fa-location-dot"></i>
+            <h5>Google Business Profile</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Horario corregido</li>
+              <li class="alcance-bullet">Reviews Acassuso</li>
+              <li class="alcance-bullet">30 reviews en 30 días</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="alcance-card">
+          <div class="alcance-num">03</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">S3–4</span>
+            <i class="fa-solid fa-server"></i>
+            <h5>Setup ecosistema de datos</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">GTM avanzado</li>
+              <li class="alcance-bullet">GA4 · Stape · Cloudflare</li>
+              <li class="alcance-bullet">Meta CAPI</li>
+              <li class="alcance-bullet">ProLogic → CAPI</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 04 -->
+        <div class="alcance-card">
+          <div class="alcance-num">04</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">S7–8</span>
+            <i class="fa-solid fa-comments"></i>
+            <h5>CRM + WhatsApp</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Selección CRM</li>
+              <li class="alcance-bullet">Bot calificación</li>
+              <li class="alcance-bullet">Flujos automatizados</li>
+              <li class="alcance-bullet">Integración ProLogic</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 05 -->
+        <div class="alcance-card">
+          <div class="alcance-num">05</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">S4 / S9–13</span>
+            <i class="fa-solid fa-desktop"></i>
+            <h5>Nuevo sitio + Landings</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Mobile-first</li>
+              <li class="alcance-bullet">Propuesta de valor</li>
+              <li class="alcance-bullet">Social proof</li>
+              <li class="alcance-bullet">Zona Profesional</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 06 -->
+        <div class="alcance-card">
+          <div class="alcance-num">06</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">Paralelo + M6</span>
+            <i class="fa-solid fa-chart-line"></i>
+            <h5>SEO técnico + orgánico</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Schemas · Meta desc.</li>
+              <li class="alcance-bullet">SEO LLM · FAQs</li>
+              <li class="alcance-bullet">Landings por marca</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 07 -->
+        <div class="alcance-card">
+          <div class="alcance-num">07</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">Desde S5</span>
+            <i class="fa-solid fa-bullseye"></i>
+            <h5>Campañas digitales</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Google Ads</li>
+              <li class="alcance-bullet">Meta Ads</li>
+              <li class="alcance-bullet">Email histórica</li>
+              <li class="alcance-bullet">LinkedIn B2B</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Card 08 -->
+        <div class="alcance-card">
+          <div class="alcance-num">08</div>
+          <div class="alcance-card-body">
+            <span class="alcance-chip">Desde S4</span>
+            <i class="fa-solid fa-chart-bar"></i>
+            <h5>Reporting en tiempo real</h5>
+            <ul class="alcance-bullets">
+              <li class="alcance-bullet">Looker Studio</li>
+              <li class="alcance-bullet">5 métricas del funnel</li>
+              <li class="alcance-bullet">Reunión mensual</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       10 · EL STACK TECNOLÓGICO
+  ============================================================ -->
+  <section class="stack section-pad" id="stack" data-screen-label="10 Stack">
+    <div class="container">
+
+      <div class="stack-header reveal">
+        <span class="eyebrow">Las herramientas</span>
+        <h2>El stack que lo hace posible.</h2>
+      </div>
+
+      <div class="stack-grupos">
+
+        <!-- Grupo 1 — Tracking & Analytics -->
+        <div class="reveal">
+          <span class="stack-grupo-label">Tracking &amp; Analytics</span>
+          <div class="stack-chips">
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Google Tag Manager</span>
+              <span class="stack-chip-rol">Orquestación de etiquetas</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">GA4</span>
+              <span class="stack-chip-rol">Analytics avanzado</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Stape.io</span>
+              <span class="stack-chip-rol">Server-side tagging</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Cloudflare</span>
+              <span class="stack-chip-rol">Proxy y rendimiento</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Search Console</span>
+              <span class="stack-chip-rol">SEO + indexación</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Looker Studio</span>
+              <span class="stack-chip-rol">Reporting en tiempo real</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 2 — Paid Media -->
+        <div class="reveal reveal-delay-1">
+          <span class="stack-grupo-label">Paid Media</span>
+          <div class="stack-chips">
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Google Ads</span>
+              <span class="stack-chip-rol">Search + PMax</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Meta Ads + CAPI</span>
+              <span class="stack-chip-rol">Social + conversiones reales</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">LinkedIn Ads</span>
+              <span class="stack-chip-rol">B2B arquitectos (fase 2)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 3 — Conversión & CRM -->
+        <div class="reveal">
+          <span class="stack-grupo-label">Conversión &amp; CRM</span>
+          <div class="stack-chips">
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">WhatsApp Business API</span>
+              <span class="stack-chip-rol">Automatización y calificación</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">CRM</span>
+              <span class="stack-chip-rol">A definir en auditoría</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">ProLogic → CAPI</span>
+              <span class="stack-chip-rol">Ventas reales al algoritmo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grupo 4 — Sitio Web -->
+        <div class="reveal reveal-delay-1">
+          <span class="stack-grupo-label">Sitio Web</span>
+          <div class="stack-chips">
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">HTML / CSS / JS nativo</span>
+              <span class="stack-chip-rol">Sin dependencias · Rápido</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Mobile-first</span>
+              <span class="stack-chip-rol">Desde 390px</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Schema markup</span>
+              <span class="stack-chip-rol">Visibilidad en Google</span>
+            </div>
+            <div class="stack-chip">
+              <span class="stack-chip-nombre">Server-side tracking</span>
+              <span class="stack-chip-rol">Datos propios, sin pérdida</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       11 · LA PROPUESTA COMERCIAL
+  ============================================================ -->
+  <section class="propuesta section-pad" id="propuesta" data-screen-label="11 Propuesta">
+    <div class="container">
+
+      <div class="propuesta-header reveal">
+        <span class="eyebrow">La inversión</span>
+        <h2>Setup único + retainer mensual.<br>La pauta publicitaria va directa al canal.</h2>
+      </div>
+
+      <!-- 3 Cards de precio -->
+      <div class="propuesta-grid reveal">
+
+        <!-- Card Retainer (izquierda) -->
+        <div class="precio-card precio-card-retainer">
+          <span class="eyebrow">Retainer mensual</span>
+          <p class="precio-retainer-valor">USD 2.200</p>
+          <p class="precio-per">/mes · desde el mes 3</p>
+          <hr class="divider">
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Ads — gestión + copy + A/B</span>
+              <span class="precio-item-monto">USD 800</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Meta Ads — gestión + creativos</span>
+              <span class="precio-item-monto">USD 700</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Estrategia + reportes + performance</span>
+              <span class="precio-item-monto">USD 400</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">SEO + contenido (desde mes 6)</span>
+              <span class="precio-item-monto">USD 300</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Setup (centro, oscura) -->
+        <div class="precio-card precio-card-setup">
+          <span class="eyebrow">Setup único</span>
+          <p class="precio-setup-valor">USD 9.500</p>
+          <p class="precio-subtitulo">Fases 1 y 2 completas</p>
+          <hr>
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Auditoría completa</span>
+              <span class="precio-item-monto">USD 1.500</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Nuevo sitio web — tech nativa</span>
+              <span class="precio-item-monto">USD 4.000</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Infraestructura de tracking</span>
+              <span class="precio-item-monto">USD 1.500</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">WhatsApp Business API + automatizaciones</span>
+              <span class="precio-item-monto">USD 1.000</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">CRM — selección, setup e integración</span>
+              <span class="precio-item-monto">USD 1.000</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Business Profile (3 sucursales)</span>
+              <span class="precio-item-monto">USD 500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Pauta (derecha) -->
+        <div class="precio-card precio-card-pauta">
+          <span class="eyebrow" style="color: var(--color-text-medium);">Pauta publicitaria</span>
+          <p class="precio-pauta-valor">USD 1.500–2.000</p>
+          <p class="precio-per">/mes · pago directo a Google y Meta</p>
+          <p class="precio-nota">No pasa por la agencia.<br>El cliente mantiene control total.</p>
+          <hr class="divider">
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Ads — mínimo / óptimo</span>
+              <span class="precio-item-monto">USD 800 / 1.200</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Meta Ads — mínimo / óptimo</span>
+              <span class="precio-item-monto">USD 700 / 800</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resumen año 1 -->
+      <div class="resumen-anio reveal">
+        <p class="resumen-titulo">Resumen año 1</p>
+        <table class="resumen-tabla">
+          <tbody>
+            <tr>
+              <td>Setup (único)</td>
+              <td>USD 9.500</td>
+            </tr>
+            <tr>
+              <td>Retainer × 10 meses (meses 3–12)</td>
+              <td>USD 22.000</td>
+            </tr>
+            <tr class="resumen-total">
+              <td>Total honorarios The Dynamo Studio</td>
+              <td>USD 31.500</td>
+            </tr>
+            <tr>
+              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">Pauta recomendada × 10 meses (promedio)</td>
+              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">USD 17.500</td>
+            </tr>
+            <tr class="resumen-gran-total">
+              <td>Inversión total cliente año 1</td>
+              <td>USD ~49.000</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="resumen-nota">El ticket promedio de Folk es USD 3.000–8.000 por reforma completa.<br>
+        Con 5 ventas digitales/mes en régimen, el revenue supera los USD 25.000/mes.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       12 · EL PLAN
+  ============================================================ -->
+  <section class="plan section-pad" id="plan" data-screen-label="12 El plan">
+    <div class="container">
+
+      <div class="plan-header reveal">
+        <span class="eyebrow">Semana a semana</span>
+        <h2>Las campañas arrancan en la semana 5.<br>El sitio está live en la semana 13.</h2>
+      </div>
+
+      <div class="plan-scroll-wrap reveal">
+        <div class="plan-timeline">
+
+          <!-- S1 — GBP corregido -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">S1</span>
+              <h5>GBP corregido</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Horario</li>
+                <li class="plan-hito-bullet">Fotos</li>
+                <li class="plan-hito-bullet">Respuestas Acassuso</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase1"></span>
+          </div>
+
+          <!-- S2 — Diagnóstico completo -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">S2</span>
+              <h5>Diagnóstico completo</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Auditoría ads</li>
+                <li class="plan-hito-bullet">Sitio</li>
+                <li class="plan-hito-bullet">ProLogic</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase1"></span>
+          </div>
+
+          <!-- S4 — Landing live -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">S4</span>
+              <h5>Landing live</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Tracking básico</li>
+                <li class="plan-hito-bullet">Meta Business activo</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase1"></span>
+          </div>
+
+          <!-- S5 — Primeras campañas (hito clave) -->
+          <div class="plan-hito hito-key">
+            <div class="plan-hito-content">
+              <span class="plan-timing">🟢 S5</span>
+              <h5>Primeras campañas</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Google Ads → landing</li>
+                <li class="plan-hito-bullet">Audiencias acumulando</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase2"></span>
+          </div>
+
+          <!-- S6 — Meta Ads lanzado -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">S6</span>
+              <h5>Meta Ads lanzado</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Ángulo 1 + 3</li>
+                <li class="plan-hito-bullet">Retargeting día 1</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase2"></span>
+          </div>
+
+          <!-- S8 — Ecosistema completo -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">S8</span>
+              <h5>Ecosistema completo</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">CRM</li>
+                <li class="plan-hito-bullet">WhatsApp</li>
+                <li class="plan-hito-bullet">ProLogic → CAPI</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase2"></span>
+          </div>
+
+          <!-- S13 — Sitio web live (hito clave) -->
+          <div class="plan-hito hito-key">
+            <div class="plan-hito-content">
+              <span class="plan-timing">🟢 S13</span>
+              <h5>Sitio web live</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">Campañas migradas</li>
+                <li class="plan-hito-bullet">Looker Studio activo</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase2"></span>
+          </div>
+
+          <!-- M4 — Optimización -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">M4</span>
+              <h5>Optimización</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">A/B test</li>
+                <li class="plan-hito-bullet">PMax en prep.</li>
+                <li class="plan-hito-bullet">Base histórica</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase3"></span>
+          </div>
+
+          <!-- M6+ — Escala orgánica -->
+          <div class="plan-hito">
+            <div class="plan-hito-content">
+              <span class="plan-timing">M6+</span>
+              <h5>Escala orgánica</h5>
+              <ul class="plan-hito-bullets">
+                <li class="plan-hito-bullet">SEO</li>
+                <li class="plan-hito-bullet">Video content</li>
+                <li class="plan-hito-bullet">Prog. arquitectos</li>
+              </ul>
+            </div>
+            <span class="plan-dot dot-fase4"></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Leyenda de colores -->
+      <div class="plan-leyenda reveal">
+        <div class="plan-leyenda-item">
+          <span class="plan-leyenda-dot dot-fase1" style="background:var(--color-secondary-accent);"></span>
+          Fase 1 — Auditoría (S1–4)
+        </div>
+        <div class="plan-leyenda-item">
+          <span class="plan-leyenda-dot dot-fase2" style="background:var(--color-green-teal);"></span>
+          Fase 2 — Ecosistema + campañas (S5–13)
+        </div>
+        <div class="plan-leyenda-item">
+          <span class="plan-leyenda-dot dot-fase3" style="background:var(--color-primary-dark);"></span>
+          Fase 3 — Optimización (M4–5)
+        </div>
+        <div class="plan-leyenda-item">
+          <span class="plan-leyenda-dot dot-fase4" style="background:var(--color-text-medium);"></span>
+          Fase 4 — Escala (M6+)
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       13 · MÉTRICAS DEL FUNNEL
+  ============================================================ -->
+  <section class="metricas section-pad" id="metricas" data-screen-label="13 Métricas">
+    <div class="container">
+
+      <div class="metricas-header reveal">
+        <span class="eyebrow">Cómo medimos el éxito</span>
+        <h2>No reportamos métricas de plataforma.<br>Reportamos el funnel completo.</h2>
+      </div>
+
+      <!-- Intro explicativa -->
+      <div class="metricas-intro reveal">
+        <div class="metricas-intro-card">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <h5>Lo que la mayoría de las agencias reporta</h5>
+          <p>Impresiones, clics, CTR, costo por clic. Métricas de plataforma que no dicen nada sobre cuánto vendiste. Una campaña puede tener excelente CTR y cero ventas.</p>
+        </div>
+        <div class="metricas-intro-card">
+          <i class="fa-solid fa-circle-check"></i>
+          <h5>Lo que nosotros reportamos</h5>
+          <p>El recorrido completo: desde el primer clic hasta la venta registrada en ProLogic. Cada peso invertido tiene un resultado medible en revenue real, no en métricas de pantalla.</p>
+        </div>
+      </div>
+
+      <!-- Funnel con números reales -->
+      <div class="funnel reveal">
+
+        <!-- Capa 1 — Inversión & Alcance -->
+        <div class="funnel-capa">
+          <div class="funnel-izq">
+            <h5>Inversión en pauta</h5>
+            <span class="funnel-metricas">USD 1.200/mes · CPM USD 6 · ~200.000 impresiones</span>
+          </div>
+          <div class="funnel-numeros">
+            <span class="funnel-numero-real">USD 1.200</span>
+            <span class="funnel-numero-kpi">punto de partida</span>
+          </div>
+        </div>
+
+        <div class="funnel-arrow">↓</div>
+
+        <!-- Capa 2 — Contacto -->
+        <div class="funnel-capa">
+          <div class="funnel-izq">
+            <h5>Contactos recibidos</h5>
+            <span class="funnel-metricas">Personas que dejan su dato vía form o WhatsApp · USD 13/contacto</span>
+          </div>
+          <div class="funnel-numeros">
+            <span class="funnel-numero-real">90</span>
+            <span class="funnel-numero-kpi">contactos por mes</span>
+          </div>
+        </div>
+
+        <div class="funnel-arrow">↓</div>
+
+        <!-- Capa 3 — Lead calificado -->
+        <div class="funnel-capa">
+          <div class="funnel-izq">
+            <h5>Leads calificados</h5>
+            <span class="funnel-metricas">30% tiene obra activa y presupuesto real · 70% pasa a nurturing</span>
+          </div>
+          <div class="funnel-numeros">
+            <span class="funnel-numero-real">27</span>
+            <span class="funnel-numero-kpi">leads calificados (30%)</span>
+          </div>
+        </div>
+
+        <div class="funnel-arrow">↓</div>
+
+        <!-- Capa 4 — Visita al showroom -->
+        <div class="funnel-capa">
+          <div class="funnel-izq">
+            <h5>Visitas al showroom</h5>
+            <span class="funnel-metricas">50% de los calificados viene al local · USD 89/visita</span>
+          </div>
+          <div class="funnel-numeros">
+            <span class="funnel-numero-real">13</span>
+            <span class="funnel-numero-kpi">visitas por mes</span>
+          </div>
+        </div>
+
+        <div class="funnel-arrow">↓</div>
+
+        <!-- Capa 5 — Venta -->
+        <div class="funnel-capa">
+          <div class="funnel-izq">
+            <h5>Ventas cerradas — ProLogic</h5>
+            <span class="funnel-metricas">33% de los visitantes compra · CAC USD 270 · Ticket USD 3.000</span>
+          </div>
+          <div class="funnel-numeros">
+            <span class="funnel-numero-real">4</span>
+            <span class="funnel-numero-kpi">ventas por mes</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resultado final -->
+      <div class="resultado-wrap reveal">
+        <div class="resultado-header">
+          <span>Resultado del mes — escenario base</span>
+        </div>
+        <div class="resultado-grid">
+          <div class="resultado-item">
+            <span class="resultado-item-label">Invertido en pauta</span>
+            <span class="resultado-item-valor">USD 1.200</span>
+            <span class="resultado-item-nota">Pago directo a Google y Meta</span>
+          </div>
+          <div class="resultado-item">
+            <span class="resultado-item-label">Ventas generadas</span>
+            <span class="resultado-item-valor">4 ventas</span>
+            <span class="resultado-item-nota">CAC: USD 270 por cliente</span>
+          </div>
+          <div class="resultado-item">
+            <span class="resultado-item-label">Revenue digital</span>
+            <span class="resultado-item-valor highlight">USD 13.350</span>
+            <span class="resultado-item-nota">4 ventas × USD 3.000 ticket prom.</span>
+          </div>
+          <div class="resultado-item">
+            <span class="resultado-item-label">Retorno sobre pauta</span>
+            <span class="resultado-item-valor highlight">11×</span>
+            <span class="resultado-item-nota">Por cada USD 1 invertido, USD 11 en revenue</span>
+          </div>
+        </div>
+        <p class="resultado-cierre">
+          Estos números son el escenario base conservador. Se construyen y ajustan con Folk durante las primeras semanas de auditoría.
+          Lo que sí es fijo desde el día 1: medimos las cinco capas del funnel, en ese orden, cada mes.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       14 · EL PRÓXIMO PASO
+  ============================================================ -->
+  <section class="proximo section-pad" id="proximo-paso" data-screen-label="14 Próximo paso">
+    <div class="container">
+
+      <div class="proximo-header reveal">
+        <span class="eyebrow">Para empezar</span>
+        <h2>Cuatro accesos y una reunión de 60 minutos.</h2>
+        <p>No necesitamos meses de onboarding. La primera semana<br>
+        ya tenemos el diagnóstico completo y el GBP corregido.</p>
+      </div>
+
+      <!-- 4 pasos -->
+      <div class="pasos-grid">
+
+        <div class="paso reveal">
+          <span class="paso-num">01</span>
+          <h5>Google Ads + Analytics + Search Console</h5>
+          <p>Auditoría de 61 anuncios activos</p>
+        </div>
+
+        <div class="paso reveal reveal-delay-1">
+          <span class="paso-num">02</span>
+          <h5>Meta Business Manager</h5>
+          <p>Verificación + setup pixel + CAPI</p>
+        </div>
+
+        <div class="paso reveal reveal-delay-2">
+          <span class="paso-num">03</span>
+          <h5>Google Business Profile (3 sucursales)</h5>
+          <p>Corrección urgente en 48hs</p>
+        </div>
+
+        <div class="paso reveal reveal-delay-3">
+          <span class="paso-num">04</span>
+          <h5>ProLogic — relevamiento de datos</h5>
+          <p>Base de clientes + integración</p>
+        </div>
+
+      </div>
+
+      <!-- Tabla de plazos -->
+      <div class="plazos-tabla reveal">
+        <span class="plazos-titulo">Cuándo pasa qué</span>
+
+        <div class="plazo-fila">
+          <span class="plazo-label">GBP corregido</span>
+          <span class="plazo-valor">Primeras 48 horas</span>
+        </div>
+        <div class="plazo-fila">
+          <span class="plazo-label">Primeras campañas activas</span>
+          <span class="plazo-valor">Semana 5</span>
+        </div>
+        <div class="plazo-fila">
+          <span class="plazo-label">Ecosistema de datos completo</span>
+          <span class="plazo-valor">Semana 8</span>
+        </div>
+        <div class="plazo-fila">
+          <span class="plazo-label">Sitio web live</span>
+          <span class="plazo-valor">Semana 13 (~3 meses)</span>
+        </div>
+        <div class="plazo-fila">
+          <span class="plazo-label">Primer reporte</span>
+          <span class="plazo-valor">Al cierre del mes 1</span>
+        </div>
+        <div class="plazo-fila">
+          <span class="plazo-label">Contrato mínimo</span>
+          <span class="plazo-valor">3 meses de retainer (post-setup)</span>
+        </div>
+      </div>
+
+      <!-- Datos de contacto -->
+      <div class="contacto reveal">
+        <h4>The Dynamo Studio</h4>
+        <div class="contacto-links">
+          <a href="https://thedynamo.studio" class="contacto-link" target="_blank">
+            <i class="fa-solid fa-globe"></i>
+            thedynamo.studio
+          </a>
+          <a href="mailto:contacto@thedynamo.studio" class="contacto-link">
+            <i class="fa-solid fa-envelope"></i>
+            contacto@thedynamo.studio
+          </a>
+        </div>
+        <p class="contacto-legal">
+          Propuesta preparada para Folk Designer · Mayo 2026<br>
+          Confidencial — no distribuir
+        </p>
+      </div>
+
+    </div>
+  </section>
+  <footer class="footer-final">
+    <p>Folk Designer × The Dynamo Studio · Mayo 2026 · Confidencial</p>
+  </footer>
+
+  <!-- ============================================================
+       JS GLOBAL
+  ============================================================ -->
+  <script>
+    // ── Barra de progreso del nav ──────────────────────────────
+    const navProgress = document.getElementById('navProgress');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+      navProgress.style.width = Math.min(scrolled, 100) + '%';
+    }, { passive: true });
+
+    // ── Smooth scroll con offset de nav (64px) ─────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({
+          top: target.offsetTop - 64,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // ── Scroll reveal con IntersectionObserver ─────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

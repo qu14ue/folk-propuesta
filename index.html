@@ -17,7 +17,7 @@
       /* Colores */
       --color-primary-dark:      #333333;
       --color-primary-medium:    #4F4F4F;
-      --color-secondary-accent:  #8bacaf;
+      --color-secondary-accent:  #6babb1;
       --color-background-light:  #edecea;
       --color-background-medium: #F4F4F4;
       --color-text-dark:         #262626;
@@ -166,6 +166,8 @@
       line-height: 1;
       color: var(--color-green-teal);
     }
+
+    .accent { color: var(--color-green-teal); }
 
     /* ============================================================
        UTILIDADES
@@ -370,8 +372,8 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(0, 0, 0, 0.30) 0%,
-        rgba(0, 0, 0, 0.50) 50%,
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.65) 50%,
         rgba(0, 0, 0, 0.95) 100%
       );
     }
@@ -379,9 +381,11 @@
     .cover-content {
       position: relative;
       z-index: 2;
-      text-align: center;
-      max-width: 860px;
-      padding: 80px 24px 80px;
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      max-width: var(--max-width);
+      padding: 80px 40px;
       width: 100%;
       margin: 0 auto;
     }
@@ -399,14 +403,18 @@
 
     .cover h1 {
       color: #FFFFFF;
-      font-size: clamp(40px, 5.5vw, 64px);
-      margin-bottom: 0;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(28px, 3vw, 42px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin: 0 0 20px;
     }
 
     .cover-logo {
       display: flex;
-      justify-content: center;
-      margin-bottom: 0;
+      justify-content: flex-start;
+      margin-bottom: 16px;
     }
 
     .cover-logo-img {
@@ -421,11 +429,11 @@
     .cover-subtitle {
       font-family: 'Manrope', sans-serif;
       font-weight: 300;
-      font-size: clamp(17px, 1.8vw, 22px);
-      color: rgba(255, 255, 255, 0.85);
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.65;
+      font-size: clamp(14px, 1.3vw, 16px);
+      color: rgba(255, 255, 255, 0.65);
+      max-width: 560px;
+      margin: 0 0 28px;
+      line-height: 1.7;
     }
 
     /* 3 números del cover */
@@ -501,6 +509,154 @@
 
       .cover-scroll {
         margin-top: 48px;
+      }
+    }
+
+    /* Cover — two-column layout */
+    .cover-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cover-left .divider-accent {
+      margin: 20px 0;
+    }
+
+    .cover-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .cover-right {
+      width: 360px;
+      flex-shrink: 0;
+      border-left: 1px solid rgba(255,255,255,0.12);
+      padding-left: 48px;
+    }
+
+    .cover-service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .cover-service-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cover-service-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(139,172,175,0.4);
+    }
+
+    .cover-service-icon {
+      font-size: 22px;
+      color: var(--color-secondary-accent);
+      margin-bottom: 2px;
+    }
+
+    .cover-service-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .cover-service-desc {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.4;
+    }
+
+    /* 1280px — desktop estándar */
+    @media (max-width: 1280px) {
+      .cover-right {
+        width: 320px;
+      }
+    }
+
+    /* 1100px — laptop */
+    @media (max-width: 1100px) {
+      .cover-content {
+        gap: 40px;
+        padding: 72px 32px;
+      }
+      .cover-right {
+        width: 280px;
+        padding-left: 32px;
+      }
+      .cover-service-name {
+        font-size: 12px;
+      }
+    }
+
+    /* 900px — tablet landscape */
+    @media (max-width: 900px) {
+      .cover-content {
+        gap: 32px;
+        padding: 64px 28px 48px;
+      }
+      .cover-right {
+        width: 260px;
+        padding-left: 28px;
+      }
+    }
+
+    /* 768px — tablet portrait: stack vertical */
+    @media (max-width: 768px) {
+      .cover-content {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 60px 24px 48px;
+        gap: 36px;
+      }
+      .cover-right {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid rgba(255,255,255,0.12);
+        padding-left: 0;
+        padding-top: 32px;
+      }
+      .cover-service-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .cover-service-card {
+        padding: 18px 14px;
+      }
+    }
+
+    /* 540px — mobile grande */
+    @media (max-width: 540px) {
+      .cover-service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* 380px — mobile pequeño */
+    @media (max-width: 380px) {
+      .cover-service-card {
+        padding: 14px 12px;
+      }
+      .cover-service-name {
+        font-size: 11px;
       }
     }
 
@@ -2025,7 +2181,7 @@
        11 · LA PROPUESTA COMERCIAL
     ============================================================ */
     .propuesta {
-      background: var(--color-background-light);
+      background: #FFFFFF;
     }
 
     .propuesta-header {
@@ -2083,7 +2239,7 @@
 
     /* Card Retainer */
     .precio-card-retainer {
-      background: #FFFFFF;
+      background: var(--color-background-light);
       border: 1px solid var(--color-gray-200);
       order: 1;
     }
@@ -2257,7 +2413,7 @@
        12 · EL PLAN
     ============================================================ */
     .plan {
-      background: #FFFFFF;
+      background: var(--color-background-light);
     }
 
     .plan-header {
@@ -2290,7 +2446,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: var(--color-gray-200);
+      background: #999999;
       transform: translateY(-50%);
       z-index: 0;
     }
@@ -2329,7 +2485,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 1px;
-      background: var(--color-gray-200);
+      background: #999999;
       z-index: 1;
     }
 
@@ -3073,40 +3229,74 @@
 
     <div class="cover-content">
 
-      <span class="cover-eyebrow reveal">The Dynamo Studio para</span>
+      <!-- Columna izquierda -->
+      <div class="cover-left">
 
-      <div class="cover-logo reveal reveal-delay-1">
-        <img src="assets/logos/logo-folk.svg" alt="Folk Designer" class="cover-logo-img">
+        <span class="cover-eyebrow reveal">The Dynamo Studio para</span>
+
+        <div class="cover-logo reveal reveal-delay-1">
+          <img src="assets/logos/logo-folk.svg" alt="Folk Designer" class="cover-logo-img">
+        </div>
+
+        <hr class="divider-accent reveal reveal-delay-2">
+
+        <h1 class="reveal reveal-delay-3">
+          Esto no es una propuesta de Google Ads.<br>
+          Es un plan para que cada peso invertido tenga retorno.
+        </h1>
+
+        <p class="cover-subtitle reveal reveal-delay-4">
+          Hoy Folk tiene activos digitales valiosos que no se están trabajando. Nosotros identificamos qué está frenando el crecimiento digital antes de invertir un solo peso en anuncios. Lo que te presentamos hoy es un plan 360 para reparar el ecosistema, conectar los puntos y convertir 35 años de historia en resultados medibles.
+        </p>
+
+        <div class="cover-scroll reveal reveal-delay-5">
+          <span class="cover-scroll-text">Scroll para ver la propuesta</span>
+          <i class="fa-solid fa-chevron-down cover-scroll-icon"></i>
+        </div>
+
       </div>
 
-      <hr class="divider-accent reveal reveal-delay-2">
+      <!-- Columna derecha — servicios -->
+      <div class="cover-right reveal reveal-delay-2">
+        <div class="cover-service-grid">
 
-      <p class="cover-subtitle reveal reveal-delay-3">
-        Growth marketing basado en datos para convertir
-        35 años de liderazgo en el baño premium
-        en crecimiento digital medible y predecible.
-      </p>
+          <div class="cover-service-card">
+            <i class="fa-solid fa-desktop cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">Web y Landing Pages</span>
+            <span class="cover-service-desc">Mobile-first</span>
+          </div>
 
-      <!-- 3 números — problemas actuales -->
-      <div class="cover-numbers">
-        <div class="cover-number-item reveal reveal-delay-1">
-          <span class="cover-number-value">61</span>
-          <span class="cover-number-label">anuncios activos sin diferencial</span>
-        </div>
-        <div class="cover-number-item reveal reveal-delay-2">
-          <span class="cover-number-value">USD&nbsp;0</span>
-          <span class="cover-number-label">en conversiones medidas hoy</span>
-        </div>
-        <div class="cover-number-item reveal reveal-delay-3">
-          <span class="cover-number-value">4.3&nbsp;★</span>
-          <span class="cover-number-label">promedio Google sin social proof</span>
-        </div>
-      </div>
+          <div class="cover-service-card">
+            <i class="fa-solid fa-bullseye cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">Google Ads + Meta Ads + Email MKT</span>
+            <span class="cover-service-desc">Paid media</span>
+          </div>
 
-      <!-- Scroll CTA -->
-      <div class="cover-scroll reveal reveal-delay-4">
-        <span class="cover-scroll-text">Scroll para ver la propuesta</span>
-        <i class="fa-solid fa-chevron-down cover-scroll-icon"></i>
+          <div class="cover-service-card">
+            <i class="fa-solid fa-comments cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">CRM + WhatsApp Bot</span>
+            <span class="cover-service-desc">Automatización</span>
+          </div>
+
+          <div class="cover-service-card">
+            <i class="fa-solid fa-database cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">Data Tracking</span>
+            <span class="cover-service-desc">GTM · GA4 · CAPI</span>
+          </div>
+
+          <div class="cover-service-card">
+            <i class="fa-solid fa-magnifying-glass cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">SEO / GEO</span>
+            <span class="cover-service-desc">Orgánico + IA</span>
+          </div>
+
+          <div class="cover-service-card">
+            <i class="fa-solid fa-chart-bar cover-service-icon" aria-hidden="true"></i>
+            <span class="cover-service-name">Dashboard ventas</span>
+            <span class="cover-service-desc">Funnel completo</span>
+          </div>
+
+        </div>
       </div>
 
     </div>
@@ -3365,9 +3555,9 @@
 
       <div class="folk-tiene-header reveal">
         <span class="eyebrow">Folk Designer · 35 años</span>
-        <h2>El problema no es el producto.<br>No es el equipo. No es la reputación.</h2>
+        <h2>El problema no es el producto, ni el equipo ni la reputación.</h2>
         <p>Folk tiene todo para crecer. Lo que no tiene todavía<br>
-        es un sistema digital que convierta ese activo en clientes predecibles.</p>
+        es un sistema digital que convierta ese activo en <strong>clientes potenciales.</strong></p>
       </div>
 
       <!-- Componente A: 5 diferenciales -->
@@ -3627,7 +3817,7 @@
 
       <div class="clientes-header reveal">
         <span class="eyebrow">Los dos clientes de Folk</span>
-        <h2>La estrategia necesita hablarle<br>a dos personas muy distintas.</h2>
+        <h2>La estrategia necesita hablarle a dos <span class="accent">Buyer Persona</span> muy diferentes.</h2>
       </div>
 
       <div class="personas-grid">
@@ -3636,7 +3826,7 @@
         <div class="persona-col reveal">
           <div class="persona-header">
             <span class="eyebrow">Consumidor final</span>
-            <h3>El Reformador Premium</h3>
+            <h3>Reformadores Premium</h3>
           </div>
           <div class="persona-body">
             <p class="persona-cita">"Quiero un baño que dure 20 años y que se vea de revista. No sé en quién confiar."</p>
@@ -3669,7 +3859,7 @@
         <div class="persona-col reveal reveal-delay-1">
           <div class="persona-header">
             <span class="eyebrow">Profesional B2B</span>
-            <h3>El Arquitecto Especificador</h3>
+            <h3>Arquitectos - Constructoras</h3>
           </div>
           <div class="persona-body">
             <p class="persona-cita">"Necesito un proveedor que no me haga quedar mal con mi cliente."</p>
@@ -4331,138 +4521,9 @@
   </section>
 
   <!-- ============================================================
-       11 · LA PROPUESTA COMERCIAL
+       11 · EL PLAN
   ============================================================ -->
-  <section class="propuesta section-pad" id="propuesta" data-screen-label="11 Propuesta">
-    <div class="container">
-
-      <div class="propuesta-header reveal">
-        <span class="eyebrow">La inversión</span>
-        <h2>Setup único + retainer mensual.<br>La pauta publicitaria va directa al canal.</h2>
-      </div>
-
-      <!-- 3 Cards de precio -->
-      <div class="propuesta-grid reveal">
-
-        <!-- Card Retainer (izquierda) -->
-        <div class="precio-card precio-card-retainer">
-          <span class="eyebrow">Retainer mensual</span>
-          <p class="precio-retainer-valor">USD 2.200</p>
-          <p class="precio-per">/mes · desde el mes 3</p>
-          <hr class="divider">
-          <div class="precio-lista">
-            <div class="precio-item">
-              <span class="precio-item-nombre">Google Ads — gestión + copy + A/B</span>
-              <span class="precio-item-monto">USD 800</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Meta Ads — gestión + creativos</span>
-              <span class="precio-item-monto">USD 700</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Estrategia + reportes + performance</span>
-              <span class="precio-item-monto">USD 400</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">SEO + contenido (desde mes 6)</span>
-              <span class="precio-item-monto">USD 300</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card Setup (centro, oscura) -->
-        <div class="precio-card precio-card-setup">
-          <span class="eyebrow">Setup único</span>
-          <p class="precio-setup-valor">USD 9.500</p>
-          <p class="precio-subtitulo">Fases 1 y 2 completas</p>
-          <hr>
-          <div class="precio-lista">
-            <div class="precio-item">
-              <span class="precio-item-nombre">Auditoría completa</span>
-              <span class="precio-item-monto">USD 1.500</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Nuevo sitio web — tech nativa</span>
-              <span class="precio-item-monto">USD 4.000</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Infraestructura de tracking</span>
-              <span class="precio-item-monto">USD 1.500</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">WhatsApp Business API + automatizaciones</span>
-              <span class="precio-item-monto">USD 1.000</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">CRM — selección, setup e integración</span>
-              <span class="precio-item-monto">USD 1.000</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Google Business Profile (3 sucursales)</span>
-              <span class="precio-item-monto">USD 500</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card Pauta (derecha) -->
-        <div class="precio-card precio-card-pauta">
-          <span class="eyebrow" style="color: var(--color-text-medium);">Pauta publicitaria</span>
-          <p class="precio-pauta-valor">USD 1.500–2.000</p>
-          <p class="precio-per">/mes · pago directo a Google y Meta</p>
-          <p class="precio-nota">No pasa por la agencia.<br>El cliente mantiene control total.</p>
-          <hr class="divider">
-          <div class="precio-lista">
-            <div class="precio-item">
-              <span class="precio-item-nombre">Google Ads — mínimo / óptimo</span>
-              <span class="precio-item-monto">USD 800 / 1.200</span>
-            </div>
-            <div class="precio-item">
-              <span class="precio-item-nombre">Meta Ads — mínimo / óptimo</span>
-              <span class="precio-item-monto">USD 700 / 800</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Resumen año 1 -->
-      <div class="resumen-anio reveal">
-        <p class="resumen-titulo">Resumen año 1</p>
-        <table class="resumen-tabla">
-          <tbody>
-            <tr>
-              <td>Setup (único)</td>
-              <td>USD 9.500</td>
-            </tr>
-            <tr>
-              <td>Retainer × 10 meses (meses 3–12)</td>
-              <td>USD 22.000</td>
-            </tr>
-            <tr class="resumen-total">
-              <td>Total honorarios The Dynamo Studio</td>
-              <td>USD 31.500</td>
-            </tr>
-            <tr>
-              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">Pauta recomendada × 10 meses (promedio)</td>
-              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">USD 17.500</td>
-            </tr>
-            <tr class="resumen-gran-total">
-              <td>Inversión total cliente año 1</td>
-              <td>USD ~49.000</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="resumen-nota">El ticket promedio de Folk es USD 3.000–8.000 por reforma completa.<br>
-        Con 5 ventas digitales/mes en régimen, el revenue supera los USD 25.000/mes.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       12 · EL PLAN
-  ============================================================ -->
-  <section class="plan section-pad" id="plan" data-screen-label="12 El plan">
+  <section class="plan section-pad" id="plan" data-screen-label="11 El plan">
     <div class="container">
 
       <div class="plan-header reveal">
@@ -4617,6 +4678,143 @@
           Fase 4 — Escala (M6+)
         </div>
       </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       12 · LA PROPUESTA COMERCIAL
+  ============================================================ -->
+  <section class="propuesta section-pad" id="propuesta" data-screen-label="12 Propuesta">
+    <div class="container">
+
+      <div class="propuesta-header reveal">
+        <span class="eyebrow">La inversión</span>
+        <h2>Setup único + retainer mensual.<br>La pauta publicitaria va directa al canal.</h2>
+      </div>
+
+      <!-- 3 Cards de precio -->
+      <div class="propuesta-grid reveal">
+
+        <!-- Card Retainer (izquierda) -->
+        <div class="precio-card precio-card-retainer">
+          <span class="eyebrow" style="color: var(--color-text-medium);">Mes 4 en adelante</span>
+          <p class="precio-retainer-valor">USD 500</p>
+          <p class="precio-per">/mes · desde el mes 4</p>
+          <hr class="divider">
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Ads — Search - Keyword Targeting</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Ads Pmax — Volumen + Performance</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Meta Ads — Retargeting & Lookalike</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Email Marketing - Retencion & Post-Venta</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Estrategia + Dashboard </span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">SEO + GEO de Contenido</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Setup (centro, oscura) -->
+        <div class="precio-card precio-card-setup">
+          <span class="eyebrow">Primeros 3 Meses</span>
+          <p class="precio-setup-valor">USD 1.000</p>
+          <p class="precio-subtitulo">Incluye Web Completa + Landings + CRM + Whatsapp Bot</p>
+          <hr>
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Auditoría completa</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">NUEVA WEB — Tech Nativa</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Infraestructura de tracking</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">WhatsApp Business API + automatizaciones</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">CRM — selección, setup e integración</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Business Profile - Optimización</span>
+              <span class="precio-item-monto">INCLUIDO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Pauta (derecha) -->
+        <div class="precio-card precio-card-pauta">
+          <span class="eyebrow" style="color: var(--color-text-medium);">Pauta publicitaria</span>
+          <p class="precio-pauta-valor">USD 1.200–2.000</p>
+          <p class="precio-per">/mes · pago directo a Google y Meta</p>
+          <p class="precio-nota">No pasa por la agencia.<br>Folk mantiene control total.</p>
+          <hr class="divider">
+          <div class="precio-lista">
+            <div class="precio-item">
+              <span class="precio-item-nombre">Google Ads — mínimo / óptimo</span>
+              <span class="precio-item-monto">USD 800 / 1.200</span>
+            </div>
+            <div class="precio-item">
+              <span class="precio-item-nombre">Meta Ads — mínimo / óptimo</span>
+              <span class="precio-item-monto">USD 400 / 800</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Resumen año 1 
+      <div class="resumen-anio reveal">
+        <p class="resumen-titulo">Resumen año 1</p>
+        <table class="resumen-tabla">
+          <tbody>
+            <tr>
+              <td>Setup (Incluye Todo el sitio web + Landings pages + Infraestructura de tracking)</td>
+              <td>USD 3.200</td>
+            </tr>
+            <tr>
+              <td>Retainer × 10 meses (meses 3–12)</td>
+              <td>USD 10.000</td>
+            </tr>
+            <tr class="resumen-total">
+              <td>Total honorarios The Dynamo Studio</td>
+              <td>USD 13.200</td>
+            </tr>
+            <tr>
+              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">Pauta recomendada × 10 meses (promedio)</td>
+              <td style="padding-top:12px; border-bottom: 1px solid var(--color-gray-200);">USD 17.500</td>
+            </tr>
+            <tr class="resumen-gran-total">
+              <td>Inversión total cliente año 1</td>
+              <td>USD ~20.700</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="resumen-nota">El ticket promedio de Folk es USD 3.000–8.000 por reforma completa.<br>
+        Con 5 ventas digitales/mes en régimen, el revenue supera los USD 25.000/mes.</p>
+      </div>-->
 
     </div>
   </section>

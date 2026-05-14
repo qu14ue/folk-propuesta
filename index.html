@@ -2338,6 +2338,43 @@
       line-height: 1.6;
     }
 
+    /* Bloque explicativo — ¿Por qué empezamos así? */
+    .propuesta-why {
+      background: var(--color-primary-dark);
+      padding: 48px;
+      margin-top: 32px;
+    }
+
+    .propuesta-why-eyebrow {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-secondary-accent);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .propuesta-why h3 {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: clamp(18px, 2vw, 22px);
+      color: #FFFFFF;
+      line-height: 1.3;
+      max-width: 700px;
+      margin-bottom: 16px;
+    }
+
+    .propuesta-why p {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+      font-size: clamp(14px, 1.2vw, 15px);
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      max-width: 700px;
+    }
+
     /* Tabla resumen año 1 */
     .resumen-anio {
       background: #FFFFFF;
@@ -3241,8 +3278,8 @@
         <hr class="divider-accent reveal reveal-delay-2">
 
         <h1 class="reveal reveal-delay-3">
-          Esto no es una propuesta de Google Ads.<br>
-          Es un plan para que cada peso invertido tenga retorno.
+          Esta no es una propuesta de Google Ads.<br>
+          <span class="accent">Es un plan para que cada peso invertido tenga retorno.</span>
         </h1>
 
         <p class="cover-subtitle reveal reveal-delay-4">
@@ -3439,7 +3476,7 @@
 
       <div class="quienes-header reveal">
         <span class="eyebrow">The Dynamo Studio</span>
-        <h2>Dos especialistas. Tres casos probados.<br>El mismo modelo de negocio que Folk.</h2>
+        <h2>Dos especialistas. Tres casos probados.<br><span class="accent">El mismo modelo de negocio que Folk.</span></h2>
         <p>No somos una agencia que ejecuta anuncios y manda reportes.<br>
         Somos el equipo que primero entiende el negocio — y conecta<br>
         los datos reales con las plataformas publicitarias.</p>
@@ -3619,7 +3656,7 @@
 
       <div class="diagnostico-header reveal">
         <span class="eyebrow">Lo que encontramos</span>
-        <h2>Folk tiene los mejores productos<br>y el peor ecosistema digital del segmento.</h2>
+        <h2>La reputación de Folk es real.<br><span class="accent">La presencia digital aún no la refleja.</span></h2>
         <p>Analizamos el sitio web, las campañas activas, el perfil de Google<br>
         y la competencia. El diagnóstico es consistente en los cuatro frentes.</p>
       </div>
@@ -3656,7 +3693,7 @@
             <span class="badge badge-critico">Crítico</span>
           </div>
           <ul class="hallazgos">
-            <li class="hallazgo">61 anuncios activos. Copy idéntico en todos: <strong>"X años de experiencia comercializando…"</strong></li>
+            <li class="hallazgo">1 anuncio activo + 60 inactivos. Copy idéntico en todos: <strong>"X años de experiencia comercializando…"</strong></li>
             <li class="hallazgo">Trayectoria inconsistente: <strong>"25 años"</strong> y <strong>"más de 30 años"</strong> en el mismo lote de anuncios</li>
             <li class="hallazgo">El asesoramiento por arquitectos (motivo #1 de elección) no aparece en ningún anuncio</li>
             <li class="hallazgo">Dornbracht, Bette y Fantini ausentes en descriptions</li>
@@ -3677,7 +3714,7 @@
             <li class="hallazgo"><strong>Acassuso: 3.0★</strong> con reviews negativas sin respuesta ← problema activo</li>
             <li class="hallazgo">Horario <strong>"Abierto 24 horas"</strong> en perfil — error que destruye credibilidad</li>
             <li class="hallazgo">Pocas fotos del showroom en las 3 sucursales</li>
-            <li class="hallazgo">Sin Q&amp;A proactivo, sin posts regulares</li>
+            <li class="hallazgo">Sin QA proactivo, sin posts regulares</li>
           </ul>
         </div>
 
@@ -3691,7 +3728,7 @@
             <span class="badge badge-oportunidad">Oportunidad</span>
           </div>
           <ul class="hallazgos">
-            <li class="hallazgo">Banchero: compite en precio y e-commerce, no en premium</li>
+            <li class="hallazgo">SBG: compite en mercado premium. Competidor relevante.</li>
             <li class="hallazgo">Arredobagno: ataca Hansgrohe con "Mejoramos cualquier precio" — Folk no responde</li>
             <li class="hallazgo">Barugel: lifestyle/tendencia, pero no puede ir profundo en baño</li>
             <li class="hallazgo">De Stefano: agencia, volumen, video ads, policy violations (copy deshonesto)</li>
@@ -3710,7 +3747,7 @@
               <tr>
                 <th>Dimensión</th>
                 <th>Folk</th>
-                <th>Banchero</th>
+                <th>SBG</th>
                 <th>Arredobagno</th>
                 <th>Barugel</th>
                 <th>De Stefano</th>
@@ -3781,7 +3818,7 @@
 
       <div class="oportunidad-header reveal">
         <span class="eyebrow">Lo que está disponible</span>
-        <h2>El territorio premium está libre.<br>Nadie lo está ocupando todavía.</h2>
+        <h2>El territorio premium está libre.<br><span class="accent">Nadie lo está ocupando todavía.</span></h2>
       </div>
 
       <div class="oportunidad-grid">
@@ -3900,7 +3937,7 @@
 
       <div class="canales-header reveal">
         <span class="eyebrow">Dónde y cómo vamos a crecer</span>
-        <h2>Seis canales. Cada uno con un rol específico.<br>Todos conectados al mismo sistema de datos.</h2>
+        <h2>Seis canales. Cada uno con un rol específico.<br><span class="accent">Todos conectados al mismo sistema de datos.</span></h2>
       </div>
 
       <div class="canales-grid">
@@ -4061,7 +4098,7 @@
 
       <div class="sistema-header reveal">
         <span class="eyebrow">Cómo funciona</span>
-        <h2>El orden importa.<br>Cada fase es la base de la siguiente.</h2>
+        <h2>El orden importa.<br><span class="accent">Cada fase es la base de la siguiente.</span></h2>
       </div>
 
       <div class="stepper reveal">
@@ -4073,7 +4110,7 @@
             <h4>Auditoría y diagnóstico</h4>
             <span class="chip">Semanas 1–2</span>
             <ul class="fase-bullets">
-              <li class="fase-bullet">Análisis de 61 anuncios activos</li>
+              <li class="fase-bullet">Análisis de anuncios activos / inactivos</li>
               <li class="fase-bullet">GTM, GA4, Pixel, Search Console</li>
               <li class="fase-bullet">Relevamiento ProLogic + equipo ventas</li>
               <li class="fase-bullet">GBP corregido desde día 1</li>
@@ -4144,7 +4181,7 @@
 
       <div class="arquitectura-header reveal">
         <span class="eyebrow">El diferencial técnico</span>
-        <h2>El algoritmo aprende de las ventas reales de Folk.<br>No de los clics.</h2>
+        <h2>El algoritmo aprende de las ventas reales de Folk.<br><span class="accent">No de los clics.</span></h2>
         <p>La mayoría de las campañas para este tipo de negocio optimizan para contactos — no para clientes. Esta arquitectura lo resuelve.</p>
       </div>
 
@@ -4271,7 +4308,7 @@
 
       <div class="alcance-header reveal">
         <span class="eyebrow">Qué construimos juntos</span>
-        <h2>El ecosistema completo.<br>Cada bloque depende del anterior.</h2>
+        <h2>El ecosistema completo.<br><span class="accent">Cada bloque depende del anterior.</span></h2>
       </div>
 
       <div class="alcance-timeline reveal">
@@ -4426,7 +4463,7 @@
 
         <!-- Grupo 1 — Tracking & Analytics -->
         <div class="reveal">
-          <span class="stack-grupo-label">Tracking &amp; Analytics</span>
+          <span class="stack-grupo-label">Tracking & Analytics</span>
           <div class="stack-chips">
             <div class="stack-chip">
               <span class="stack-chip-nombre">Google Tag Manager</span>
@@ -4476,7 +4513,7 @@
 
         <!-- Grupo 3 — Conversión & CRM -->
         <div class="reveal">
-          <span class="stack-grupo-label">Conversión &amp; CRM</span>
+          <span class="stack-grupo-label">Conversión & CRM</span>
           <div class="stack-chips">
             <div class="stack-chip">
               <span class="stack-chip-nombre">WhatsApp Business API</span>
@@ -4528,7 +4565,7 @@
 
       <div class="plan-header reveal">
         <span class="eyebrow">Semana a semana</span>
-        <h2>Las campañas arrancan en la semana 5.<br>El sitio está live en la semana 13.</h2>
+        <h2>Las campañas arrancan en la semana 5.<br><span class="accent">El sitio está live en la semana 13.</span></h2>
       </div>
 
       <div class="plan-scroll-wrap reveal">
@@ -4690,7 +4727,7 @@
 
       <div class="propuesta-header reveal">
         <span class="eyebrow">La inversión</span>
-        <h2>Setup único + retainer mensual.<br>La pauta publicitaria va directa al canal.</h2>
+        <h2>Tres meses para construir el sistema.<br><span class="accent">Después, campañas que escalan.</span></h2>
       </div>
 
       <!-- 3 Cards de precio -->
@@ -4785,7 +4822,14 @@
 
       </div>
 
-      <!-- Resumen año 1 
+      <!-- Bloque explicativo -->
+      <div class="propuesta-why reveal">
+        <span class="propuesta-why-eyebrow">¿Por qué empezamos así?</span>
+        <h3>¿Por qué no empezamos directamente con los anuncios?</h3>
+        <p>Porque sin el ecosistema correcto, los anuncios no pueden funcionar. Hoy Folk no tiene forma de medir qué genera una venta, de calificar un lead automáticamente ni de enseñarle al algoritmo quiénes son sus mejores clientes. Los primeros 3 meses resuelven exactamente eso. Cuando el sistema está listo, las campañas no solo corren — aprenden, optimizan y escalan solas.</p>
+      </div>
+
+      <!-- Resumen año 1
       <div class="resumen-anio reveal">
         <p class="resumen-titulo">Resumen año 1</p>
         <table class="resumen-tabla">
@@ -4827,7 +4871,7 @@
 
       <div class="metricas-header reveal">
         <span class="eyebrow">Cómo medimos el éxito</span>
-        <h2>No reportamos métricas de plataforma.<br>Reportamos el funnel completo.</h2>
+        <h2>No reportamos métricas de plataforma.<br><span class="accent">Reportamos el funnel completo.</span></h2>
       </div>
 
       <!-- Intro explicativa -->
